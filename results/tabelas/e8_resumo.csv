@@ -1,0 +1,16 @@
+verificacao,valor
+G2,180.10803177979534
+gl,11.0
+p_valor_G2,9.737490153479372e-33
+dif_G2_implementacoes,3.524291969370097e-12
+dif_A_dois_caminhos,6.661338147750939e-16
+max_erro_linhas_16,1.1102230246251565e-16
+violacoes_estrutura_16,0.0
+estados_16_observados,15.0
+dif_pi16_metodos,6.8018240779316175e-12
+BIC_ordem1,496.04285476664023
+BIC_ordem2,476.5718430559414
+municipios_elegiveis,26.0
+max_dif_pi4,2.1094237467877974e-15
+max_dif_lambda2,5.470068842328146e-13
+max_dif_m14,8.526512829121202e-14

@@ -40,8 +40,12 @@ pytest
 python run_all.py
 ```
 
-Tempo aproximado de `run_all.py`: a preencher quando existir. `run_all.py` usa somente a cópia
-congelada dos dados, sem acessar a internet.
+`python run_all.py` roda E1, Canais 2 e 3 e E2 a E8 nessa ordem e grava tudo em `results/`. Usa somente a
+cópia congelada dos dados, sem acessar a internet (o teste `tests/test_run_all.py` bloqueia a rede e
+confere que o pipeline regenera exatamente os arquivos de `results/`, com os mesmos valores). A E1 para
+tudo se o SHA-256 de algum arquivo de `data/raw/` divergir do manifesto. Tempo aproximado: cerca de
+15 s (medido em 03/12/2026 no ambiente de desenvolvimento; a medir de novo na máquina da entrega com
+`Measure-Command { python run_all.py }`).
 
 ## Dados
 
@@ -49,6 +53,11 @@ Os dados do InfoDengue (2015 a 2025) e a lista de municípios do IBGE foram baix
 vez por `src/download.py` e estão congelados em `data/raw/`. O arquivo `data/MANIFEST.txt`
 registra data e hora, URL, número de linhas e SHA-256 de cada arquivo. O download não deve ser
 executado de novo: o script recusa rodar se o manifesto já existe.
+
+A E8(c) usa uma segunda fonte: a população residente do Censo 2022 (IBGE, tabela SIDRA 4709, variável
+93), congelada em `data/raw/_populacao_censo2022_ibge.csv` em 03/12/2026 e registrada no mesmo
+manifesto (URL da API de agregados do IBGE e SHA-256). Conferências: os 78 geocódigos e nomes são os
+de `_municipios_ibge.csv`, e a soma (3.833.712) é igual ao total do ES na mesma tabela do IBGE.
 
 ## Estrutura
 
@@ -58,7 +67,8 @@ data/raw/          data/MANIFEST.txt   data/canal2_niveis_site.csv   data/canal3
 src/               download.py, dados.py, markov.py, etapa1.py ... etapa8.py, canal2.py, canal3.py
 tests/             test_markov.py, test_dados.py, test_etapa1.py, test_markov_e3.py, test_etapa3.py,
                    test_markov_e4.py, test_etapa4.py, test_markov_e5.py, test_etapa5.py,
-                   test_canal2.py, test_canal3.py, test_etapa2.py, test_markov_e6.py, test_etapa6.py, test_etapa7.py
+                   test_canal2.py, test_canal3.py, test_etapa2.py, test_markov_e6.py, test_etapa6.py, test_etapa7.py,
+                   test_etapa8.py, test_run_all.py
 results/tabelas/   results/figuras/
 relatorio/
 ```
@@ -75,7 +85,8 @@ relatorio/
 | E5 (permanência, histograma × geométrica, matriz M por dois caminhos, Kac, tempos empíricos) | código, testes e resultados concluídos; revisão pendente |
 | E6 (nível 4 absorvente: N, t, desvio-padrão; B com absorventes {1, 4}; episódios com IC binomial; série de Neumann) | código, testes e resultados concluídos (autor B); revisão do autor A feita em 30/11 |
 | E7 (P̂ de 2015–2022 avaliada em 2023–2025; h = 1, 4, 8; Brier e log-score × persistência e climatologia) | código, testes e resultados concluídos (autor A); revisão do autor B pendente |
-| E8 | pendente |
+| E8 (a) sazonalidade no ES: G² por duas implementações, matriz anual; (b) Serra de 2ª ordem com 16 estados e BIC; (c) 26 municípios elegíveis × população | código, testes e resultados concluídos (autor A); revisão do autor B pendente |
+| `run_all.py` (reprodução offline de todas as saídas) | concluído, com teste |
 
 ## Conferências externas (Canais 2 e 3)
 
@@ -97,7 +108,7 @@ Esta é a parte do trabalho que depende de leitura manual, e por isso as leitura
 
 ## Figuras e tabelas do relatório → arquivo que as gera
 
-Numeração no relatório a definir; `run_all.py` ainda não existe (gera tudo abaixo quando estiver pronto).
+Numeração no relatório a definir. `python run_all.py` gera todos os arquivos abaixo.
 
 | Item | Arquivo | Gerado por |
 |---|---|---|
@@ -129,6 +140,16 @@ Numeração no relatório a definir; `run_all.py` ainda não existe (gera tudo a
 | P̂ e π do treino 2015–2022 (E7) | `results/tabelas/e7_P_treino.csv` | `src/etapa7.py` |
 | Previsão do nível 4 em 2024 com h = 4 × nível observado (E7) | `results/tabelas/e7_previsao_2024.csv`, `results/figuras/e7_previsao_2024.png` | `src/etapa7.py` |
 | Verificações da E7 (T por horizonte, soma das previsões, duas potências, última SE do treino) | `results/tabelas/e7_resumo.csv` | `src/etapa7.py` |
+| Contagens e P̂ das estações A (SE 1–26) e B (SE 27–53) e agregada, ES (E8a) | `results/tabelas/e8a_matrizes.csv` | `src/etapa8.py` |
+| Teste de homogeneidade: G² pela fórmula e por tabela de contingência, gl, quantil e p (E8a) | `results/tabelas/e8a_teste_G2.csv` | `src/etapa8.py` |
+| Matriz anual A = P̂_A²⁶ P̂_B²⁶ e estacionárias × π (E8a) | `results/tabelas/e8a_matriz_anual.csv` | `src/etapa8.py` |
+| Log-verossimilhanças, k, BIC e razão de verossimilhança, ordens 1 e 2, Serra (E8b) | `results/tabelas/e8b_bic.csv` | `src/etapa8.py` |
+| Matriz de 16 estados (X_{t−1}, X_t) de Serra (E8b) | `results/tabelas/e8b_matriz16.csv` | `src/etapa8.py` |
+| Estacionária dos 16 estados e marginais em X_t (E8b) | `results/tabelas/e8b_estacionaria.csv`, `results/tabelas/e8b_marginal.csv` | `src/etapa8.py` |
+| π₄, \|λ₂\| e m₁₄ dos municípios elegíveis, com população (E8c) | `results/tabelas/e8c_municipios.csv` | `src/etapa8.py` |
+| Dez maiores π₄ e seus números de transições (E8c) | `results/tabelas/e8c_top10.csv` | `src/etapa8.py` |
+| π₄ × população do Censo 2022, Serra e Vitória destacados (E8c) | `results/figuras/e8c_pi4_populacao.png` | `src/etapa8.py` |
+| Resumo das verificações da E8 | `results/tabelas/e8_resumo.csv` | `src/etapa8.py` |
 
 ## Uso de IA
 
