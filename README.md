@@ -43,9 +43,9 @@ python run_all.py
 `python run_all.py` roda E1, Canais 2 e 3 e E2 a E8 nessa ordem e grava tudo em `results/`. Usa somente a
 cópia congelada dos dados, sem acessar a internet (o teste `tests/test_run_all.py` bloqueia a rede e
 confere que o pipeline regenera exatamente os arquivos de `results/`, com os mesmos valores). A E1 para
-tudo se o SHA-256 de algum arquivo de `data/raw/` divergir do manifesto. Tempo aproximado: cerca de
-15 s (medido em 03/12/2026 no ambiente de desenvolvimento; a medir de novo na máquina da entrega com
-`Measure-Command { python run_all.py }`).
+tudo se o SHA-256 de algum arquivo de `data/raw/` divergir do manifesto. Tempo aproximado: 15 s
+(15,1 s medidos em 03/12/2026 com `Measure-Command { python run_all.py }` no computador do autor A,
+Windows, Python 3.14.0).
 
 ## Dados
 
