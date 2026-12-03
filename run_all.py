@@ -28,7 +28,15 @@ ETAPAS = [
 ]
 
 
+def _saida_utf8():
+    """O console do Windows (cp1252) não imprime símbolos como π e ‖ das mensagens das etapas: força UTF-8."""
+    for fluxo in (sys.stdout, sys.stderr):
+        if hasattr(fluxo, "reconfigure"):
+            fluxo.reconfigure(encoding="utf-8", errors="replace")
+
+
 def main(pasta_raw=PASTA_RAW, saida=Path("results")) -> float:
+    _saida_utf8()
     saida = Path(saida)
     saida.mkdir(parents=True, exist_ok=True)
     inicio = time.perf_counter()

@@ -62,4 +62,12 @@ def test_ordem_das_etapas():
     nomes = [nome for nome, _ in run_all.ETAPAS]
     assert nomes[0] == "E1" and nomes.index("E1") < nomes.index("E2")
     assert {"E1", "Canal 2", "Canal 3", "E2", "E3", "E4", "E5", "E6", "E7", "E8"} == set(nomes)
+
+
+def test_roda_num_console_cp1252_do_windows(tmp_path):
+    import os
+    env = dict(os.environ, PYTHONIOENCODING="cp1252")
+    r = subprocess.run([sys.executable, "run_all.py", str(tmp_path / "saida")], capture_output=True, env=env)
+    assert r.returncode == 0, r.stderr.decode("utf-8", "replace")[-500:]
 # [/IA]
+
