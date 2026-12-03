@@ -23,7 +23,7 @@ não estima casos, não prevê óbitos e não estabelece causas.
 - **Serra** (3205002): município comum a todas as equipes.
 - **Vitória** (3205309): município escolhido pela equipe. Elegível: 294, 139, 48 e 93 semanas
   nos níveis 1 a 4 (mínimo exigido: 5) e 573 transições válidas (mínimo: 400); ver
-  `results/tabelas/e1_segundo_municipio.csv`. Justificativa da escolha: a completar pela equipe.
+  `results/tabelas/e1_segundo_municipio.csv`. Justificativa da escolha: Vitória foi escolhida por ser um município válido pelos critérios do enunciado (cumpre os mínimos acima); não houve outro motivo especial por trás da escolha.
 - **ES agregado**: soma das matrizes de contagem dos 78 municípios.
 
 ## Ambiente
@@ -58,7 +58,7 @@ data/raw/          data/MANIFEST.txt   data/canal2_niveis_site.csv   data/canal3
 src/               download.py, dados.py, markov.py, etapa1.py ... etapa8.py, canal2.py, canal3.py
 tests/             test_markov.py, test_dados.py, test_etapa1.py, test_markov_e3.py, test_etapa3.py,
                    test_markov_e4.py, test_etapa4.py, test_markov_e5.py, test_etapa5.py,
-                   test_canal2.py, test_canal3.py
+                   test_canal2.py, test_canal3.py, test_etapa2.py, test_markov_e6.py, test_etapa6.py, test_etapa7.py
 results/tabelas/   results/figuras/
 relatorio/
 ```
@@ -69,11 +69,13 @@ relatorio/
 |---|---|
 | E1 funções (`src/dados.py`), auditoria, elegibilidade, gráficos e testes | concluída |
 | E1 conferência nos Canais 2 e 3 (10 semanas por município; boletim da Sesa) | código, testes e resultados concluídos (ver abaixo); revisão pendente |
-| E2 (matriz estimada, erros-padrão, Laplace) | pendente |
+| E2 (contagens por dois caminhos, P̂, erros-padrão, Laplace, mapas de calor) | código, testes e resultados concluídos (autor B); revisão do autor A feita em 30/11 |
 | E3 (π por três métodos, iterações, primitividade, Wielandt) | código, testes e resultados concluídos; revisão pendente |
 | E4 (espectro, meia-vida, P^52 por duas vias, κ₁, curvas de decaimento) | código, testes e resultados concluídos; revisão pendente |
 | E5 (permanência, histograma × geométrica, matriz M por dois caminhos, Kac, tempos empíricos) | código, testes e resultados concluídos; revisão pendente |
-| E6 a E8 | pendentes |
+| E6 (nível 4 absorvente: N, t, desvio-padrão; B com absorventes {1, 4}; episódios com IC binomial; série de Neumann) | código, testes e resultados concluídos (autor B); revisão do autor A feita em 30/11 |
+| E7 (P̂ de 2015–2022 avaliada em 2023–2025; h = 1, 4, 8; Brier e log-score × persistência e climatologia) | código, testes e resultados concluídos (autor A); revisão do autor B pendente |
+| E8 | pendente |
 
 ## Conferências externas (Canais 2 e 3)
 
@@ -105,6 +107,9 @@ Numeração no relatório a definir; `run_all.py` ainda não existe (gera tudo a
 | Mapa de calor município × ano (E1) | `results/figuras/e1_mapa_calor.png` | `src/etapa1.py` |
 | Conferência do Canal 2: 20 semanas sorteadas e nível no site (E1) | `results/tabelas/e1_canal2_semanas.csv`, `results/tabelas/e1_canal2_conferencia.csv` | `src/canal2.py` (leitura manual em `data/canal2_niveis_site.csv`) |
 | Canal 3: API × boletim da Sesa 2024 (E1) | `results/tabelas/e1_canal3_comparacao.csv` | `src/canal3.py` (valores do boletim em `data/canal3_boletim_sesa_2024.csv`) |
+| Matrizes C, P̂, erros-padrão e P̂ suavizada (E2) | `results/tabelas/e2_matrizes.csv` | `src/etapa2.py` |
+| π com e sem Laplace e ‖π − π^(α)‖₁ (E2) | `results/tabelas/e2_pi_laplace.csv`, `results/tabelas/e2_resumo.csv` | `src/etapa2.py` |
+| Mapas de calor de P̂ e da P̂ suavizada (E2) | `results/figuras/e2_mapas_calor.png` | `src/etapa2.py` |
 | π por método, iterações e resíduos (E3) | `results/tabelas/e3_pi_metodos.csv` | `src/etapa3.py` |
 | Resumo da E3: menor k, Wielandt, \|λ₂\|, discordância (E3) | `results/tabelas/e3_resumo.csv` | `src/etapa3.py` |
 | Convergência do método das potências em Serra (E3) | `results/figuras/e3_convergencia_serra.png` | `src/etapa3.py` |
@@ -115,6 +120,15 @@ Numeração no relatório a definir; `run_all.py` ainda não existe (gera tudo a
 | Histograma do nível 4 × geométrica do modelo (E5) | `results/tabelas/e5_histograma_nivel4.csv`, `results/figuras/e5_hist_nivel4_serra.png`, `e5_hist_nivel4_vitoria.png`, `e5_hist_nivel4_es.png` | `src/etapa5.py` |
 | Matriz M de primeira passagem por sistemas 3×3 e por Z (E5) | `results/tabelas/e5_M.csv` | `src/etapa5.py` |
 | Resumo da E5: Kac, m14 e m41 do modelo × empíricos (E5) | `results/tabelas/e5_resumo.csv` | `src/etapa5.py` |
+| Tempo até o primeiro vermelho: t, variância e desvio-padrão por três caminhos (E6) | `results/tabelas/e6_vermelho.csv` | `src/etapa6.py` |
+| Matriz fundamental N pela inversa e pela série de Neumann (E6) | `results/tabelas/e6_N.csv`, `results/tabelas/e6_neumann.csv`, `results/figuras/e6_neumann.png` | `src/etapa6.py` |
+| Probabilidades de absorção B (E6) | `results/tabelas/e6_B.csv` | `src/etapa6.py` |
+| Episódios 1→2 nos dados × B[2→4], com IC binomial de 95% (E6) | `results/tabelas/e6_episodios.csv`, `results/figuras/e6_B_empirico.png` | `src/etapa6.py` |
+| Resumo das verificações da E6 | `results/tabelas/e6_resumo.csv` | `src/etapa6.py` |
+| Pontuações de Brier e logarítmica, horizonte × método (E7) | `results/tabelas/e7_pontuacoes.csv` | `src/etapa7.py` |
+| P̂ e π do treino 2015–2022 (E7) | `results/tabelas/e7_P_treino.csv` | `src/etapa7.py` |
+| Previsão do nível 4 em 2024 com h = 4 × nível observado (E7) | `results/tabelas/e7_previsao_2024.csv`, `results/figuras/e7_previsao_2024.png` | `src/etapa7.py` |
+| Verificações da E7 (T por horizonte, soma das previsões, duas potências, última SE do treino) | `results/tabelas/e7_resumo.csv` | `src/etapa7.py` |
 
 ## Uso de IA
 

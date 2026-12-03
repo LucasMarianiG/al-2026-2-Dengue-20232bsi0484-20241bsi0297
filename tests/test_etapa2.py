@@ -255,3 +255,27 @@ def test_main_para_se_a_verificacao_falha(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="transi"):
         etapa2.main(saida=tmp_path)
 # [/IA]
+
+# [IA] Claude Opus 5.5 - 2026-11-30 - tests/test_etapa2.py: dois testes da revisao (autor A) que matam mutantes sobreviventes
+def test_erro_padrao_usa_o_total_da_linha_com_linhas_de_tamanhos_diferentes():
+    # n_1 = 10 e n_2 = 40: se a fórmula dividisse pela soma da coluna, o resultado mudaria
+    C = np.array([[5, 5], [10, 30]])
+    ep = erros_padrao(C)
+    # linha 1: p = 0,5 -> sqrt(0,25/10); linha 2: p = 0,25 e 0,75 -> sqrt(0,1875/40)
+    assert ep[0, 0] == pytest.approx(np.sqrt(0.25 / 10))
+    assert ep[1, 0] == pytest.approx(np.sqrt(0.1875 / 40))
+    assert ep[1, 1] == pytest.approx(np.sqrt(0.1875 / 40))
+
+
+def test_pipeline_para_se_os_dois_caminhos_de_contagem_discordarem(monkeypatch):
+    original = etapa2.contagens_por_crosstab
+
+    def com_erro(serie, n_niveis=4):
+        C = original(serie, n_niveis).copy()
+        C[0, 0] += 1
+        return C
+
+    monkeypatch.setattr(etapa2, "contagens_por_crosstab", com_erro)
+    with pytest.raises(ValueError, match="discordam"):
+        etapa2.contagens_do_territorio([3205002])
+# [/IA]
