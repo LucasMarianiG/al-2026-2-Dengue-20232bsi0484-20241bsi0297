@@ -65,3 +65,4 @@ def test_distribuicao_estacionaria_autovetor():
     pi_calculado = calcula_distribuicao_estacionaria_autovetor(P_REF)
     
     np.testing.assert_allclose(pi_calculado, pi_esperado, atol=1e-6)
+# [/IA]
