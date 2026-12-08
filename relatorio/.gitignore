@@ -1,0 +1,19 @@
+# arquivos gerados pela compilação do LaTeX
+*.aux
+*.log
+*.bbl
+*.blg
+*.toc
+*.lof
+*.lot
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.brf
+*.idx
+*.ilg
+*.ind
+# PDF de rascunho e pacote do Overleaf (o PDF final da entrega é versionado com o nome oficial)
+main.pdf
+relatorio_overleaf.zip

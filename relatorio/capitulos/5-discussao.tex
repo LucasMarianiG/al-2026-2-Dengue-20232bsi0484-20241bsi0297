@@ -1,0 +1,71 @@
+%%% ===========================================================================
+%%% 5 DISCUSSÃO (1,5 a 2 páginas). Texto redigido com IA (Claude Opus 5.5); ver Apêndice A.
+%%% Cada ponto traz resultado numérico próprio; gêneros das fontes identificados no início.
+%%% ===========================================================================
+\chapter{Discussão}
+\label{cap:discussao}
+
+A discussão separa três níveis: o que foi demonstrado (Capítulo~\ref{cap:fundamentacao}), o que foi
+calculado com os dados (Capítulo~\ref{cap:resultados}) e o que as fontes permitem afirmar. As fontes
+são de gêneros distintos: artigo científico sobre o InfoDengue \cite{codeco2016infodengue}; comunicado e
+boletins institucionais da Sesa \cite{sesa2026boletins,sesa2024boletim52,sesa2021boletim52}; revista
+de divulgação científica e notícias de agência pública sobre a vacina e sua oferta
+\cite{fapesp2025vacina,agenciabrasil2026vacinacao}; notícia jornalística datada sobre a epidemia de 2024
+\cite{stucaluc2024}; e livros de cadeias de Markov \cite{kemeny1960finite,grinstead1997probability}.
+
+\section{Modelo de um modelo}
+
+A Proposição~\ref{prop:espectral} garante que, se a cadeia for de Markov homogênea, a dependência do
+passado decai como $|\lambda_2|^t$. Os níveis, porém, são saídas de regras que exigem condições por
+semanas consecutivas \cite{codeco2016infodengue}, e regras com persistência criam memória. Os dados
+confirmam: em Serra, a razão de verossimilhança entre as ordens 2 e 1 vale 38,5 ($p=2{,}2\times
+10^{-8}$), e um nível recém-alcançado se mantém na semana seguinte com mais frequência do que um nível já
+antigo (9 de 9 contra 59\% no laranja). As corridas no vermelho são bimodais, e a transição $4\to 3$ não
+ocorre em nenhuma das 5.276 saídas do vermelho no estado, padrão de regra e não de acaso. A comparação
+entre anos depende da versão do modelo: 2015 a 2020 foram recalculados com uma única versão, de 2023, o
+que os torna comparáveis entre si, mas não iguais aos alertas emitidos na época; e 2021, com 144 casos
+na API contra 15.230 notificados segundo a Sesa, mostra que o nível também herda falhas da base de
+notificação. A matriz descreve, portanto, o indicador como ele foi reconstruído, não a epidemia.
+
+\section{Decisão sob incerteza}
+
+Os números da Etapa~6 permitem quantificar o dilema entre falso alarme e atraso. Em Serra, agir sempre
+que o amarelo acende significa agir em episódios que, em 64\% dos casos ($1-0{,}3607$), voltam ao verde
+sem chegar ao vermelho: quase dois alarmes falsos para cada escalada. Esperar o laranja reduz essa
+fração para 35\% ($1-0{,}6503$), mas o laranja dura em média 3,25 semanas antes de mudar (Etapa~5), o
+que consome a antecedência. A Etapa~7 mostra o mesmo de outro ângulo: com quatro semanas de horizonte,
+a cadeia elevou a probabilidade de vermelho para 0,41 quando o laranja apareceu em 2024, seis semanas
+antes do vermelho, mas a partir do verde só reagiu com atraso igual ao horizonte. O gestor ganha ao
+conhecer a probabilidade de escalada porque pode escolher conscientemente o limiar de ação, e não porque
+a matriz elimine a incerteza: com 12 episódios, o intervalo de confiança da proporção observada em Serra
+vai de 0,099 a 0,651, e a probabilidade vale para a média de dez anos, não para a semana em curso.
+
+\section{Dados públicos e reprodutibilidade}
+
+O congelamento com SHA-256 dos 79 arquivos, mais o da população, foi o que permitiu conferir os dados
+contra outros canais: as 20 semanas do Canal~2 coincidiram, apesar de cobrirem versões do modelo de 2023
+a 2026, e o Canal~3 revelou que a coluna \texttt{casprov} fica 31,2\% abaixo dos casos prováveis do
+boletim e que \texttt{casconf} está zerada. Esses achados só foram possíveis porque havia boletins
+fechados e datados com que comparar. Com o encerramento dos boletins em PDF, em 8 de janeiro de 2026, e
+a passagem a um painel interativo \cite{sesa2026boletins}, a atualização ficou mais rápida, mas um painel
+que se atualiza não guarda, por si, as versões anteriores, e uma conferência como a da Tabela~\ref{tab:canal3}
+deixaria de ser reproduzível. Para quem desenvolve sistemas de informação em saúde, isso se traduz em
+deveres concretos: publicar cada valor com a versão do modelo que o produziu (o InfoDengue faz isso, com
+147 versões por município), manter metadados que definam cada coluna, registrar mudanças de regra e
+oferecer cópias datadas e citáveis dos dados.
+
+\section{Desigualdade e limites}
+
+Só 26 dos 78 municípios têm semanas suficientes em cada nível para uma matriz estável, e o gargalo é o
+laranja, com 5,87 semanas por município em média. A elegibilidade seleciona, entre os pequenos, os que
+tiveram epidemias, e mesmo assim os 15 elegíveis com menos de 50 mil habitantes têm $\pi_4$ de 0,044 a
+0,194, contra 0,150 a 0,410 nos maiores; a diferença mistura risco real, notificação e tamanho de
+amostra. O modelo estadual esconde essa heterogeneidade: no ES, o tempo empírico até o vermelho (106,7
+semanas) se afasta 44\% do previsto. A subnotificação aparece de forma extrema em 2021 e, em geral, nada
+garante que municípios com menos estrutura de vigilância notifiquem na mesma proporção. Os dados também
+não mostram faixa etária, sorotipo, renda ou cobertura vacinal. A vacina foi aprovada apenas para 12 a
+59 anos \cite{fapesp2025vacina}, e a oferta inicial começou em fevereiro de 2026 por cerca de 1,2 milhão
+de profissionais da atenção primária, com 3,9 milhões de doses adquiridas e ampliação gradual ao público
+de 15 a 59 anos condicionada à produção \cite{agenciabrasil2026vacinacao}. Um nível de alerta municipal
+não diz quem, dentro do município, está desprotegido, e nenhuma das matrizes deste trabalho mede o
+efeito da vacinação, que começou depois do período analisado.

@@ -1,0 +1,127 @@
+%%% ===========================================================================
+%%% Relatório do Trabalho Prático A (Vigilância em Estados) — Álgebra Linear 2026/2
+%%% Classe ifes8 v20210901 (J. O. Andrade, LPPL 1.3c), a versão citada no enunciado.
+%%% Arquivo principal: compila com  pdflatex main  →  bibtex main  →  pdflatex main (2x)
+%%% ou  latexmk -pdf main.tex.  No Overleaf: compilador pdfLaTeX, arquivo principal main.tex.
+%%%
+%%% Convenções deste esqueleto (ver LEIA-ME.md):
+%%%   \pendente{...}  marca o que falta escrever; NADA pode sobrar no PDF final
+%%%                   (conferir com:  grep -rn "pendente{" capitulos apendices pretextuais)
+%%%   % FONTE: ...    comentário com o arquivo de results/ de onde sai cada número
+%%%   % REDIGE / REVISA  quem escreve e quem revisa cada parte
+%%% ===========================================================================
+\documentclass[times,english,brazil,oneside,section=TITLE]{ifes8}
+
+\usepackage[utf8]{inputenc}
+\usepackage[alf,abnt-full-initials=yes]{abntex2cite} % exigido pelas normas do Ifes
+\usepackage{microtype}
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{refcount} % páginas finais de cada capítulo no Apêndice A
+
+\selectlanguage{brazil}
+\captionstyle{\raggedright}
+\normalcaption
+
+%%% Figuras: lidas direto da pasta do repositório (gerada por run_all.py).
+%%% No Overleaf, envie também a pasta results/figuras (ou copie as figuras para relatorio/figuras/).
+\graphicspath{{../results/figuras/}{figuras/}}
+
+%%% Proposições numeradas 1 a 5, na mesma ordem do enunciado (Seção 6).
+\newtheorem{proposicao}{Proposição}
+\theoremstyle{definition}
+\newtheorem{definicao}{Definição}[chapter]
+
+%%% Marcador de pendência (não deve sobrar nenhum no PDF final; verificar.py conta).
+\newcommand{\pendente}[1]{\textbf{[PENDENTE: #1]}}
+
+%%% Intervalo de páginas de um capítulo: do rótulo #1 até a página anterior ao rótulo #2.
+\newcommand{\paginas}[2]{\pageref{#1} a \number\numexpr\getpagerefnumber{#2}-1\relax}
+
+%%% Nomes de arquivos e funções com quebra de linha permitida em / . _ - (tabelas estreitas).
+\makeatletter\def\UrlBreaks{\do\/\do\.\do\_\do\-\do\(}\makeatother
+\newcommand{\cod}[1]{{\def\UrlLeft{}\def\UrlRight{}\urlstyle{tt}\nolinkurl{#1}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}
+
+%%% Identificação do repositório e da tag (citados na Introdução e no Apêndice B).
+\newcommand{\repositorio}{\url{https://github.com/LucasMarianiG/al-2026-2-Dengue-20232bsi0484-20241bsi0297}}
+\newcommand{\tagentrega}{\texttt{entrega-final}}
+
+%%% ---------------------------------------------------------------- dados da capa
+\titulo{Vigilância em estados: cadeias de Markov e a dinâmica dos alertas de dengue no Espírito Santo}
+\autor{Lucas Mariani Gomes\\Caio Sperandio Santos}
+\autorficha{Gomes, Lucas Mariani; Santos, Caio Sperandio}
+\orientador[Professor:]{Prof. Fidelis Zanetti de Castro}
+\instituicao{Instituto Federal do Espírito Santo}
+\curso{Bacharelado em Sistemas de Informação}
+\local{Serra}
+\data{2026}
+\tipotrabalho{Trabalho Prático}
+\preambulo{Trabalho prático (Tema A: Vigilância em Estados) apresentado à disciplina de
+  Álgebra Linear do curso de Bacharelado em Sistemas de Informação do Instituto Federal do
+  Espírito Santo, Campus Serra. Integrantes: Lucas Mariani Gomes (matrícula 20232bsi0484) e
+  Caio Sperandio Santos (matrícula 20241bsi0297).}
+
+\hypersetup{pdftitle={Vigilância em estados: cadeias de Markov e a dinâmica dos alertas de dengue no Espírito Santo},
+  pdfauthor={Lucas Mariani Gomes; Caio Sperandio Santos},
+  pdfkeywords={Cadeias de Markov; Álgebra linear; Dengue; Vigilância epidemiológica; InfoDengue}}
+\begin{document}
+
+%%% ================================================================ PRÉ-TEXTUAIS
+%%% (não contam no limite de 15 a 20 páginas)
+\imprimircapa
+\addtocounter{page}{-1}
+\imprimirfolhaderosto*
+
+\input{pretextuais/resumo}
+\input{pretextuais/abstract}
+
+\renewcommand{\listfigurename}{Lista de figuras}
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+
+\input{pretextuais/siglas}
+
+\pdfbookmark[0]{\contentsname}{toc}
+\imprimirsumario
+\cleardoublepage
+
+%%% ================================================================ TEXTUAIS
+%%% Limite: 15 a 20 páginas da Introdução até a Conclusão (alvo: cerca de 18).
+\textual
+
+\input{capitulos/1-introducao}        % 1,5 a 2 páginas
+\input{capitulos/2-fundamentacao}     % 4 a 5 páginas
+\input{capitulos/3-dados-metodo}      % 2 a 3 páginas
+\input{capitulos/4-resultados}        % 6 a 8 páginas
+\input{capitulos/5-discussao}         % 1,5 a 2 páginas
+\input{capitulos/6-conclusao}         % 0,5 a 1 página
+\label{fim:textual}
+
+%%% ================================================================ PÓS-TEXTUAIS
+%%% (não contam no limite)
+\postextual
+
+\bibliography{referencias}
+
+\apendices
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+\partapendices*
+
+\input{apendices/A-uso-de-ia}
+\input{apendices/B-comando-artefato}
+\input{apendices/C-contribuicoes}
+\input{apendices/D-canal2}
+
+\end{document}

@@ -1,0 +1,74 @@
+%%% ===========================================================================
+%%% 1 INTRODUÇÃO (1,5 a 2 páginas). Texto redigido com IA (Claude Opus 5.5) a partir dos
+%%% resultados do repositório e das fontes citadas; ver Apêndice A.
+%%% ===========================================================================
+\chapter{Introdução}
+\label{cap:introducao}
+
+Em 2024 o Brasil registrou a maior epidemia de dengue de sua história. Segundo notícia publicada
+em 31 de dezembro daquele ano com dados do painel do Ministério da Saúde, o país encerrou o ano com
+cerca de 6 mil óbitos confirmados, além de 946 em investigação, contra 1.179 no recorde anterior, de
+2023 \cite{stucaluc2024}. Esses valores eram parciais na data da publicação e se referem a óbitos
+confirmados, não a infecções. Em 26 de novembro de 2025 a Agência Nacional de Vigilância Sanitária
+(Anvisa) aprovou a vacina Butantan-DV, de dose única, para pessoas de 12 a 59 anos, com eficácia
+global de 74,7\% contra dengue sintomática nos ensaios clínicos \cite{fapesp2025vacina}; o registro
+foi publicado no Diário Oficial da União em 8 de dezembro de 2025, com oferta prevista exclusivamente
+pelo Sistema Único de Saúde (SUS) \cite{tnh12025registro}. A eficácia é um resultado de ensaio clínico
+controlado e não se confunde com a fração de casos que a vacinação evitará no Espírito Santo. No
+estado, a Secretaria de Estado da Saúde (Sesa) encerrou em 8 de janeiro de 2026 a publicação semanal
+dos boletins de arboviroses em PDF e passou a divulgar os dados em um painel interativo
+\cite{sesa2026boletins}. A dengue segue, portanto, como problema de saúde pública atual, com forte
+componente sazonal e territorial, e a forma de publicar os dados também está mudando.
+
+A vigilância não trabalha apenas com contagens de casos. O sistema InfoDengue, desenvolvido por
+pesquisadores da Fiocruz e da Fundação Getulio Vargas, publica toda semana, para cada município
+brasileiro, um nível de alerta de 1 a 4, associado às cores verde, amarelo, laranja e vermelho.
+Na descrição original do sistema, o amarelo indica condições climáticas favoráveis à transmissão, o
+laranja indica transmissão sustentada (número de reprodução maior que 1 com probabilidade acima de
+0,9 por três semanas seguidas) e o vermelho indica incidência acima de 100 casos por 100 mil
+habitantes \cite{codeco2016infodengue}. O nível é, assim, a saída de um modelo que combina clima,
+número de reprodução e incidência: uma variável construída, e não uma medida direta da doença. Este
+trabalho modela o comportamento desse indicador. Ele não estima número de casos, não prevê óbitos e
+não estabelece causas, e suas conclusões valem para os dados, o período e as hipóteses declarados.
+
+A cada semana, cada município ocupa um dos quatro níveis. A sequência semanal pode ser estudada como
+uma cadeia de Markov, modelo em que a probabilidade do próximo estado depende apenas do estado atual.
+Com os dados públicos de 2015 a 2025, a Álgebra Linear permite responder perguntas concretas: em que
+proporção do tempo um município fica em alerta vermelho, quantas semanas separam em média um período
+tranquilo de uma emergência, qual a probabilidade de o alerta chegar ao vermelho antes de voltar ao
+verde depois que acende em amarelo e por quanto tempo o estado atual ainda informa sobre o futuro.
+
+\section{Pergunta do trabalho}
+
+A pergunta que orienta o trabalho é a proposta no enunciado: quanto da dinâmica semanal dos alertas
+de dengue pode ser descrito por uma matriz de transição, e o que essa matriz permite, e não permite,
+afirmar para orientar decisões de saúde pública no Espírito Santo?
+
+\section{Objetivos}
+
+O objetivo geral é descrever a dinâmica semanal dos níveis de alerta de dengue no Espírito Santo por
+cadeias de Markov de quatro estados, verificando cada cálculo por caminhos independentes e testando
+as hipóteses do modelo com os próprios dados. Os objetivos específicos são:
+\begin{enumerate}
+  \item obter, conferir e congelar as séries dos 78 municípios capixabas (Etapa~1);
+  \item estimar as matrizes de transição de Serra, de Vitória e do estado, com sua incerteza (Etapa~2);
+  \item calcular a distribuição estacionária, o espectro e a meia-vida da dependência temporal (Etapas~3 e~4);
+  \item calcular permanências, tempos de primeira passagem e probabilidades de absorção no vermelho (Etapas~5 e~6);
+  \item avaliar previsões fora da amostra contra referências simples (Etapa~7);
+  \item testar homogeneidade sazonal, ordem da cadeia e comparabilidade entre municípios (Etapa~8).
+\end{enumerate}
+
+\section{Repositório e organização do texto}
+
+Todo o código, os dados congelados, os testes e os resultados deste relatório estão no repositório
+público abaixo, na versão marcada pela tag \tagentrega{}:
+\begin{center}
+  \repositorio{}
+\end{center}
+O comando \texttt{python run\_all.py}
+regenera, sem acesso à internet, todas as tabelas e figuras aqui apresentadas, e o Apêndice~B relaciona
+cada uma ao arquivo que a gera. O Capítulo~\ref{cap:fundamentacao} reúne as definições, as cinco
+proposições demonstradas e os métodos numéricos; o Capítulo~\ref{cap:dados} descreve os dados e o
+tratamento; o Capítulo~\ref{cap:resultados} apresenta as oito etapas; o Capítulo~\ref{cap:discussao}
+discute hipóteses, limites e contexto; e o Capítulo~\ref{cap:conclusao} responde à pergunta do
+trabalho.

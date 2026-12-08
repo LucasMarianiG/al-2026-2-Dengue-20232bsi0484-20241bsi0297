@@ -1,0 +1,29 @@
+%%% ===========================================================================
+%%% 6 CONCLUSÃO (0,5 a 1 página). Texto redigido com IA (Claude Opus 5.5); ver Apêndice A.
+%%% Só números já apresentados nos Capítulos 4 e 5.
+%%% ===========================================================================
+\chapter{Conclusão}
+\label{cap:conclusao}
+
+A pergunta do trabalho era quanto da dinâmica semanal dos alertas pode ser descrito por uma matriz de
+transição e o que ela permite afirmar. A resposta tem duas partes. A matriz descreve bem a dinâmica de
+curto prazo: as diagonais dominantes e a meia-vida de 5 a 7 semanas resumem a persistência dos níveis;
+as distribuições estacionárias (17,1\% das semanas em vermelho em Serra, 16,2\% em Vitória, 11,8\% no
+estado), os tempos médios de primeira passagem (cerca de 61 semanas do verde ao vermelho em Serra) e as
+probabilidades de escalada (0,36 a partir do amarelo e 0,65 a partir do laranja) são números
+interpretáveis, calculados por dois caminhos independentes; e as previsões de 1 a 8 semanas superam a
+persistência e a climatologia nos dois municípios. A matriz não permite afirmar que a dinâmica seja a
+mesma ao longo do ano (homogeneidade rejeitada, $G^2=180{,}1$ com 11 graus de liberdade), que o passado
+além de uma semana seja irrelevante (razão de verossimilhança de 38,5 a favor da ordem 2), que o início
+de uma epidemia possa ser antecipado a partir do verde, nem que municípios pequenos possam ser
+ranqueados com segurança. Seus tempos médios vêm com dispersão da mesma ordem da média e servem para
+dimensionar ações, não para marcar datas.
+
+As principais limitações são de origem: o nível é um indicador construído e reconstruído por versões do
+modelo; o ano de 2021 praticamente não tem notificações na API, o que torna o verde mais persistente; e
+algumas estimativas dependem de poucos eventos (39 transições a partir do laranja e 8 corridas no
+vermelho em Serra, 12 episódios na Etapa~6). Como trabalhos futuros, propõem-se uma cadeia periódica com
+matrizes por estação, já esboçada na matriz anual da Etapa~8; modelos de segunda ordem estimados com
+vários municípios em conjunto, para reduzir a incerteza; a inclusão de covariáveis climáticas; e uma
+análise de sensibilidade que exclua 2021, declarada como tal, para medir o efeito da lacuna de
+notificações sem alterar os dados congelados.

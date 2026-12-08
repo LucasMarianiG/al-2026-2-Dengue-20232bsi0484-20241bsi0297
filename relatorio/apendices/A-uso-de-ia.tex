@@ -1,0 +1,85 @@
+%%% ===========================================================================
+%%% APÊNDICE A: Declaração de uso de inteligência artificial (Seção 10 do enunciado).
+%%% Base: IA_REGISTRO.md. Os autores devem conferir cada linha antes de assinar.
+%%% ===========================================================================
+\chapter{Declaração de uso de IA}
+\label{ap:ia}
+
+Foram usadas três ferramentas de inteligência artificial (IA) generativa: o assistente Gemini, pelo
+autor B, no início do trabalho; o Claude Sonnet 5.5 (Anthropic), pelos dois autores, até 23 de novembro
+de 2026; e o Claude Opus 5.5 (Anthropic), pelo autor A, de 30 de novembro de 2026 em diante. Os pedidos relevantes e
+o resumo das respostas estão no arquivo \cod{IA_REGISTRO.md} do repositório. Todo trecho de código
+gerado ou substancialmente sugerido por IA está entre os comentários
+\texttt{\# [IA] ferramenta - data - descrição} e \texttt{\# [/IA]}, com o nome do modelo que o produziu.
+
+\section{Usos declarados}
+
+A Tabela~\ref{tab:ia} consolida os usos, um por linha, na ordem do registro.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{L{0.11\textwidth}L{0.07\textwidth}L{0.10\textwidth}L{0.10\textwidth}L{0.24\textwidth}L{0.11\textwidth}L{0.17\textwidth}}
+  \caption{Usos de inteligência artificial no trabalho}\label{tab:ia}\\
+  \toprule
+  Ferramenta e modelo & Data & Etapa ou seção & Finalidade & O que foi produzido & Aceito, modificado ou rejeitado & Como foi verificado \\
+  \midrule
+  \endfirsthead
+  \toprule
+  Ferramenta e modelo & Data & Etapa ou seção & Finalidade & O que foi produzido & Aceito, modificado ou rejeitado & Como foi verificado \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  Claude Sonnet 5.5 (autor A) & 10 a 16/11 & Planejamento e E1 & Estudo e código & Plano de execução em HTML, usado como guia; \cod{src/download.py}, \texttt{.gitattributes}, \texttt{pytest.ini} e primeira versão do README & Aceito; o plano, só como guia & Regras conferidas no enunciado; download ensaiado com 2 municípios; trava de execução única testada; 79 hashes conferidos \\
+  Gemini (autor B) & 12/11 & Planejamento e E3 & Estudo, código e depuração & Resumo do enunciado; esqueleto de \cod{tests/test_markov.py} com a Tabela~1 do enunciado e primeiras funções da E3 em \cod{src/markov.py}; correção de erro de importação & Aceito; o núcleo da E3 foi depois reescrito (linha seguinte) & \texttt{pytest} com os valores da Tabela~1 do enunciado \\
+  Claude Sonnet 5.5 (autor A) & 18/11 & E1 & Código e testes & \cod{src/dados.py}, \cod{src/etapa1.py} e seus testes (auditoria, hashes, elegibilidade, gráficos) & Aceito sem alterações & Testes de mutação; segundo caminho só com \texttt{csv} e \texttt{datetime} \\
+  Claude Sonnet 5.5 (autor A) & 18/11 & E3, E4 e E5 & Código e testes & Blocos da E3, E4 e E5 de \cod{src/markov.py} (reescrita do núcleo da E3), \cod{src/etapa3.py}, \cod{src/etapa4.py}, \cod{src/etapa5.py} e testes & Aceito sem alterações & Tabela~1 do enunciado reproduzida; testes de mutação; recálculo em aritmética exata e de alta precisão; segunda implementação das corridas \\
+  Claude Sonnet 5.5 (autor A) & 22/11 & E1, Canais 2 e 3 & Código e testes & \cod{src/canal2.py}, \cod{src/canal3.py} e testes; a leitura das 20 semanas no site e dos números do boletim foi feita à mão pelo autor A & Aceito; endereço errado de página sugerido pela IA foi corrigido & 20 de 20 semanas coincidentes; segundo caminho com \texttt{csv}; testes de mutação \\
+  Claude Sonnet 5.5 (autor B) & 23/11 & E2 & Estudo, código, depuração e testes & \cod{src/etapa2.py} e \cod{tests/test_etapa2.py}; correção de um erro de sintaxe & Aceito & 35 testes da E2; soma de $C$ igual às transições da E1 \\
+  Claude Sonnet 5.5 (autor B) & 23/11 & E6 & Código e testes & Bloco da E6 em \cod{src/markov.py}, \cod{src/etapa6.py} e testes & Aceito sem alterações & Tabela~1 do enunciado reproduzida; 22 de 22 mutantes detectados; laço e expressão regular concordantes; simulação \\
+  Claude Opus 5.5 (autor A) & 30/11 & Revisão de E2 e E6; E7 & Revisão, código e testes & Dois testes novos em \cod{tests/test_etapa2.py}; \cod{src/etapa7.py} e testes & Aceito; dois erros da IA nos próprios testes corrigidos & Tabelas regeneradas iguais às do repositório; testes de mutação; caminhos independentes \\
+  Claude Opus 5.5 (autor A) & 03/12 & E8, dados e reprodução & Dados, código e testes & Transcrição da população do Censo 2022 (página da API lida por serviço de leitura de páginas); \cod{src/etapa8.py}, \cod{run_all.py} e testes; correção da saída UTF-8 no Windows & Aceito; dois erros da IA nos próprios testes corrigidos & Soma dos 78 municípios igual ao total do ES; $G^2$ por três caminhos; \cod{run_all.py} com rede bloqueada igual a \cod{results/} \\
+  Claude Opus 5.5 (autor A) & 03/12 & Relatório & Redação (estrutura) & Esqueleto em \LaTeX{}, \cod{verificar.py} e \cod{preparar_overleaf.py} & Aceito como estrutura & Compilação sem erros; contagem de páginas \\
+  Claude Opus 5.5 (autor A) & 04/12 & E1 e relatório & Código e testes & Mapa de calor redesenhado para impressão, resumo anual (\cod{e1_resumo_anual.csv}) com três testes e \cod{relatorio/gerar_tabelas.py} & Aceito & 394 testes passando; tabelas geradas direto dos CSV \\
+  Claude Opus 5.5 (autor A) & 04/12 & Todo o relatório & Redação, tradução e busca de fontes & Texto dos Capítulos 1 a 6, do resumo, do abstract (tradução do resumo) e dos Apêndices A a C, incluindo as cinco demonstrações; localização e leitura das fontes web & Aceito como versão de trabalho, revisada pelos autores antes da entrega & Números conferidos por script contra \cod{results/}; fontes abertas no original; demonstrações refeitas pelos autores \\
+  Claude Opus 5.5 (autor A) & 07/12 & Relatório e repositório & Revisão e busca de fontes & Conferência final contra o enunciado; endereços de todas as referências abertos de novo, com troca das duas páginas do InfoDengue que não abriam mais e atualização do endereço do boletim de 2021; numeração das figuras e tabelas no \cod{README.md} & Aceito & Cada endereço aberto no original em 7 dez. 2026; recompilação com 20 páginas textuais e 289 números conferidos contra \cod{results/} \\
+  Claude Opus 5.5 (autor A) & 08/12 & E5, Canal 2 e relatório & Revisão, redação e código & Conferência de uma revisão externa; Tabela~\ref{tab:e5} ampliada para os quatro níveis, frases sobre a censura e sobre $m_{41}$ de Vitória na Seção~\ref{sec:e5}, Apêndice~\ref{ap:canal2} com a tabela do Canal 2 (função \cod{canal2} em \cod{gerar_tabelas.py}) e metadados do PDF & Aceito & Tabelas geradas direto dos CSV; 20 páginas textuais; números conferidos por script contra \cod{results/} \\
+  Claude Sonnet 5.5 (autor A, conversa de estudo) & 10/11 a 04/12 & Todas & Estudo & Explicações de conceitos (Perron--Frobenius, série de Neumann, BIC), sem código & Aceito como estudo & Conferido nos livros citados \\
+\end{longtable}
+}
+
+\section{Trechos do relatório redigidos, traduzidos ou revisados com IA}
+
+Todo o texto deste relatório teve primeira versão redigida com o Claude Opus 5.5, a partir dos arquivos
+de \cod{results/}, do enunciado e das fontes citadas. Por seção e página (numeração deste PDF):
+resumo e abstract (redação e tradução); Capítulo~1, p.~\paginas{cap:introducao}{cap:fundamentacao};
+Capítulo~2, com as demonstrações, p.~\paginas{cap:fundamentacao}{cap:dados}; Capítulo~3,
+p.~\paginas{cap:dados}{cap:resultados}; Capítulo~4, p.~\paginas{cap:resultados}{cap:discussao};
+Capítulo~5, p.~\paginas{cap:discussao}{cap:conclusao}; Capítulo~6, p.~\pageref{cap:conclusao} a
+\pageref{fim:textual}; e os Apêndices~A, B e~C. As tabelas do Capítulo~\ref{cap:resultados} e a
+Tabela~\ref{tab:canal3} são geradas pelo script \cod{relatorio/gerar_tabelas.py} a partir dos CSV.
+
+\section{Fontes sugeridas por IA}
+
+As fontes jornalísticas e institucionais (\citeonline{stucaluc2024}, \citeonline{fapesp2025vacina},
+\citeonline{tnh12025registro}, \citeonline{agenciabrasil2026vacinacao}, \citeonline{sesa2026boletins},
+\citeonline{sesa2024boletim52}, \citeonline{sesa2021boletim52}) e as páginas de documentação foram
+localizadas com busca na web feita pela IA e abertas no original na data de acesso indicada nas
+referências, conferindo-se o trecho que sustenta cada afirmação. As demais referências vêm da lista do
+enunciado ou são as fontes dos dados.
+
+\section{Termo de responsabilidade}
+
+Os autores declaram que esta declaração de uso de inteligência artificial é completa e verdadeira,
+que compreendem integralmente o conteúdo entregue (código, demonstrações, resultados e texto) e que
+respondem por seus erros.
+
+\vspace{1.5cm}
+\begin{center}
+  \assinatura{Lucas Mariani Gomes \\ Matrícula 20232bsi0484}
+  \assinatura{Caio Sperandio Santos \\ Matrícula 20241bsi0297}
+\end{center}
+
+\begin{center}
+  Serra, \today.
+\end{center}

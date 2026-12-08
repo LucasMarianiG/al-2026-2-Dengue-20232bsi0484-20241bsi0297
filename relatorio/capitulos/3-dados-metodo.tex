@@ -1,0 +1,71 @@
+%%% ===========================================================================
+%%% 3 DADOS E MÉTODO (2 a 3 páginas). Texto redigido com IA (Claude Opus 5.5); ver Apêndice A.
+%%% Números: data/MANIFEST.txt; results/e1_auditoria.csv; results/tabelas/e1_*.csv.
+%%% ===========================================================================
+\chapter{Dados e método}
+\label{cap:dados}
+
+\section{Canais de aquisição e congelamento}
+
+Os dados analisados vêm da interface de programação de aplicações (API) pública do InfoDengue,
+consulta \texttt{alertcity}, doença \texttt{dengue}, SE 1 a 53 de 2015 a 2025, uma consulta por município
+\cite{infodengue_api}; a lista dos 78 municípios veio da API de localidades do IBGE
+\cite{ibge_localidades}. As páginas de relatório do InfoDengue (Canal~2) \cite{infodengue_relatorios} e
+os boletins da Sesa (Canal~3) \cite{sesa_boletins} serviram apenas para conferência. Como o InfoDengue
+revisa semanas passadas, o download foi feito uma única vez, por \texttt{src/download.py}, em 15 de
+novembro de 2026 (01h16 a 01h20, UTC). Os 79 arquivos brutos (78 municípios e a lista do IBGE) estão em
+\texttt{data/raw/}, sem edição, e \texttt{data/MANIFEST.txt} registra data, URL, número de linhas e o
+resumo SHA-256 de cada um. A Etapa~8 usa também a população do Censo 2022 (tabela 4709 do IBGE)
+\cite{ibge_censo2022}, congelada em 3 de dezembro de 2026; a soma dos 78 municípios, 3.833.712, confere
+com o total do estado. O \texttt{run\_all.py} lê só a cópia congelada, confere os hashes antes de
+calcular e termina em cerca de 15 segundos no computador do autor A.
+
+\section{Tratamento das séries}
+\label{sec:tratamento}
+
+Uma transição válida é um par $(X_t,X_{t+1})$ de semanas consecutivas, ambas com nível registrado. A
+consecutividade é verificada pelas datas de início (diferença de exatamente 7 dias), e não pelo código
+AAAASS, o que trata as viradas de ano e as SE 53 de 2020 e 2025; uma lacuna interrompe a série. Para
+semanas duplicadas, fica o registro com a versão do modelo (\texttt{versao\_modelo}) mais recente. A
+auditoria (\texttt{results/e1\_auditoria.csv}) encontrou, nos 78 municípios, as 574 semanas esperadas,
+sem lacunas, duplicatas ou semanas sem nível; cada município tem 573 transições, e o estado,
+$78\times 573=44.694$. Um segundo programa, só com os módulos \texttt{csv} e \texttt{datetime}, confirmou
+as contagens.
+
+\section{Municípios analisados}
+
+Serra (3205002) é o município comum a todas as equipes. O segundo é Vitória (3205309), com 294, 139, 48
+e 93 semanas nos níveis 1 a 4 e 573 transições, acima dos mínimos de 5 semanas por nível e 400
+transições. A escolha não seguiu critério substantivo além da elegibilidade, e nenhuma tentativa foi
+descartada. O nível 3 é o gargalo da elegibilidade no estado (média de 5,87 semanas por município), e
+só 26 dos 78 municípios atendem aos dois critérios. O agregado estadual (ES) é a soma das 78 matrizes de
+contagem, o que supõe dinâmica comum, hipótese examinada na Etapa~8.
+
+\section{Conferência com os Canais 2 e 3}
+\label{sec:canais}
+
+No Canal~2, foram sorteadas com \texttt{numpy.random.default\_rng(2026)} 10 semanas de Serra e 10 de
+Vitória, e o nível de cada uma foi lido à mão na página do InfoDengue em 22 de novembro de 2026: as 20
+coincidem com os dados congelados (Tabela~\ref{tab:canal2}, no Apêndice~\ref{ap:canal2}), embora cubram versões do modelo
+de 2023-08-20 a 2026-07-20. No Canal~3, a API foi comparada com o boletim da Sesa da SE 52 de 2024
+\cite{sesa2024boletim52} (Tabela~\ref{tab:canal3}), que não publica total anual por município, só o
+total do estado e a incidência das últimas quatro semanas. A coluna \texttt{casos}, somada nos 78
+municípios, fica 6,2\% acima dos casos prováveis do boletim; \texttt{casprov} fica 31,2\% abaixo; e os
+confirmados (\texttt{casconf}) estão zerados em toda a API. A incidência de Serra nas quatro semanas
+difere 2,9\%, mas as semanas isoladas variam de $-$20,1\% a $+$23,7\%, compatível com datas de
+referência diferentes e revisões posteriores. A ordem de grandeza confere; as diferenças de definição
+(notificado, provável, confirmado) impedem forçar coincidência, e o resultado de \texttt{casprov} foi
+mantido sem escolher a coluna que ``fecha melhor''.
+
+\input{tabelas/tab_canal3}
+
+\section{Ferramentas e verificação}
+
+O código usa Python 3.14.0, numpy 2.5.4, pandas 3.1.1, scipy 1.18.1 e matplotlib 3.11.2, com versões
+fixadas em \texttt{requirements.txt}, um módulo por etapa (\texttt{src/etapa1.py} a
+\texttt{src/etapa8.py}) e um núcleo comum (\texttt{src/markov.py}). Os 394 testes (\texttt{pytest})
+reproduzem a Tabela~1 do enunciado com erro menor que $10^{-6}$, conferem as propriedades de cada etapa e
+os caminhos independentes, e um deles roda o \texttt{run\_all.py} com a rede bloqueada e compara cada
+arquivo com \texttt{results/}. As etapas param com erro se uma verificação obrigatória falhar, e a
+aleatoriedade (Canal~2 e simulações da Etapa~6) usa a semente 2026. O relatório usa a classe
+\texttt{ifes8} do Ifes \cite{andrade2021ifes8}.

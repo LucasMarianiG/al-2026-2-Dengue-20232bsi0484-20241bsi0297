@@ -1,0 +1,200 @@
+%%% ===========================================================================
+%%% 2 FUNDAMENTAÇÃO TEÓRICA (4 a 5 páginas). Texto redigido com IA (Claude Opus 5.5); cada
+%%% demonstração deve ser refeita pelos autores antes da entrega (arguição). Ver Apêndice A.
+%%% ===========================================================================
+\chapter{Fundamentação teórica}
+\label{cap:fundamentacao}
+
+\section{Cadeias de Markov e matrizes estocásticas}
+
+\begin{definicao}[Cadeia de Markov homogênea]\label{def:markov}
+Uma sequência $(X_t)_{t\ge 0}$ com valores em $S=\{1,2,3,4\}$ é uma cadeia de Markov homogênea de
+primeira ordem se, para todos $t$ e $i,j\in S$,
+\begin{equation}
+  \Pr(X_{t+1}=j \mid X_t=i, X_{t-1},\dots,X_0) = \Pr(X_{t+1}=j \mid X_t=i) = p_{ij},
+  \label{eq:markov}
+\end{equation}
+com $p_{ij}$ independente de $t$. A matriz de transição $P=(p_{ij})$ é estocástica: $p_{ij}\ge 0$ e
+$P\mathbf{1}=\mathbf{1}$, em que $\mathbf{1}$ é o vetor de uns. Uma distribuição é um vetor-linha
+$\pi^{(t)}\ge 0$ com $\pi^{(t)}\mathbf{1}=1$.
+\end{definicao}
+
+Pela lei da probabilidade total, $\Pr(X_{t+1}=j)=\sum_i \Pr(X_t=i)\,p_{ij}$, isto é,
+$\pi^{(t+1)}=\pi^{(t)}P$ e, por indução, $\pi^{(t)}=\pi^{(0)}P^t$. A distribuição multiplica $P$ pela
+esquerda porque a linha $i$ de $P$ reúne as probabilidades de sair de $i$; com vetores-coluna, a mesma
+evolução seria $(\pi^{(t+1)})^{\top}=P^{\top}(\pi^{(t)})^{\top}$ \cite{anton2012algebra,grinstead1997probability}.
+
+\section{Estimação por máxima verossimilhança}
+
+Dada uma série $x_0,\dots,x_T$ e as contagens $n_{ij}$ de transições de $i$ para $j$, a
+log-verossimilhança condicionada a $x_0$ é $\ell(P)=\sum_{i,j} n_{ij}\ln p_{ij}$. Ela se separa por
+linhas; maximizando $\sum_j n_{ij}\ln p_{ij}$ sob $\sum_j p_{ij}=1$ com um multiplicador $\mu_i$,
+obtém-se $n_{ij}/p_{ij}=\mu_i$, logo $\mu_i=n_i$ e
+\begin{equation}
+  \hat p_{ij} = \frac{n_{ij}}{n_i}, \qquad n_i=\sum_j n_{ij}, \qquad
+  \widehat{\mathrm{EP}}(\hat p_{ij}) = \sqrt{\frac{\hat p_{ij}(1-\hat p_{ij})}{n_i}},
+  \label{eq:mle}
+\end{equation}
+em que o erro-padrão vem de tratar $n_{ij}$, dado $n_i$, como binomial \cite{anderson1957statistical}.
+A suavização de Laplace usa $\hat p^{(\alpha)}_{ij}=(n_{ij}+\alpha)/(n_i+4\alpha)$, com $\alpha=0{,}5$.
+
+\section{Proposições}
+
+\begin{proposicao}\label{prop:produto}
+Se $P$ e $Q$ são estocásticas, $PQ$ é estocástica; portanto $P^n$ é estocástica.
+\end{proposicao}
+\begin{proof}
+Cada entrada $(PQ)_{ij}=\sum_k p_{ik}q_{kj}$ é soma de produtos não negativos, logo
+$(PQ)_{ij}\ge 0$, e $(PQ)\mathbf{1}=P(Q\mathbf{1})=P\mathbf{1}=\mathbf{1}$. Como $P^1=P$ é estocástica e
+$P^n=P^{n-1}P$, a indução em $n$ mostra que toda potência $P^n$ é estocástica.
+\end{proof}
+
+\begin{proposicao}\label{prop:autovalor}
+$1$ é autovalor de toda matriz estocástica e todo autovalor satisfaz $|\lambda|\le 1$
+(use $\|P\|_\infty=1$).
+\end{proposicao}
+\begin{proof}
+Como $P\mathbf{1}=1\cdot\mathbf{1}$ e $\mathbf{1}\ne 0$, o número $1$ é autovalor, com autovetor à
+direita $\mathbf{1}$. A norma induzida $\|P\|_\infty=\max_i\sum_j|p_{ij}|$ vale
+$\max_i\sum_j p_{ij}=1$. Se $Pv=\lambda v$ com $v\ne 0$, então, para cada $i$,
+$|\lambda v_i|=|\sum_j p_{ij}v_j|\le\sum_j p_{ij}|v_j|\le\|v\|_\infty$. Tomando o máximo em $i$,
+obtém-se $|\lambda|\,\|v\|_\infty\le\|P\|_\infty\|v\|_\infty=\|v\|_\infty$, logo $|\lambda|\le 1$.
+Como $P$ e $P^{\top}$ têm o mesmo polinômio característico, o mesmo vale à esquerda.
+\end{proof}
+
+\begin{proposicao}\label{prop:espectral}
+Se $\pi P=\pi$ e $P=V\Lambda V^{-1}$ com $\lambda_1=1$ simples, então
+$\pi^{(0)}P^t-\pi=\sum_{k\ge 2} c_k\lambda_k^t v_k^{\top}$ para coeficientes $c_k$ adequados.
+\end{proposicao}
+\begin{proof}
+Sejam $u_k$ as colunas de $V$ (autovetores à direita, $Pu_k=\lambda_k u_k$) e $v_k^{\top}$ as linhas
+de $V^{-1}$. De $V^{-1}P=\Lambda V^{-1}$ segue $v_k^{\top}P=\lambda_k v_k^{\top}$, e de $V^{-1}V=I$
+segue $v_k^{\top}u_l=\delta_{kl}$. Como $\lambda_1=1$ é simples, os autoespaços à direita e à esquerda
+de $1$ têm dimensão 1; escolhe-se $u_1=\mathbf{1}$, e então $v_1^{\top}=c\,\pi$ com
+$1=v_1^{\top}u_1=c\,\pi\mathbf{1}=c$, isto é, $v_1^{\top}=\pi$. Logo
+$P^t=V\Lambda^tV^{-1}=\sum_k \lambda_k^t u_k v_k^{\top}$ e
+$\pi^{(0)}P^t=\sum_k(\pi^{(0)}u_k)\lambda_k^t v_k^{\top}$. O termo $k=1$ é
+$(\pi^{(0)}\mathbf{1})\,\pi=\pi$; com $c_k=\pi^{(0)}u_k$ obtém-se a fórmula.
+\end{proof}
+
+Logo $\|\pi^{(0)}P^t-\pi\|\le\sum_{k\ge 2}|c_k|\,|\lambda_k|^t\|v_k\|=O(|\lambda_2|^t)$, com $|\lambda_2|$ o
+segundo maior módulo; um par complexo conjugado dá uma oscilação real amortecida por $|\lambda_k|^t$.
+
+\begin{proposicao}\label{prop:neumann}
+Se $\|Q^m\|_\infty<1$ para algum $m$, então $I-Q$ é invertível e $(I-Q)^{-1}=\sum_{k\ge 0}Q^k$.
+\end{proposicao}
+\begin{proof}
+Sejam $q=\|Q^m\|_\infty<1$ e $M=\max(1,\|Q\|_\infty)^{m-1}$. Com $n=mj+r$, $0\le r<m$, a
+submultiplicatividade da norma dá $\|Q^n\|_\infty\le q^jM$; logo $Q^n\to 0$ e
+$\sum_k\|Q^k\|_\infty\le mM\sum_j q^j<\infty$, e $S_n=\sum_{k=0}^{n}Q^k$ converge para uma matriz $S$. Se $(I-Q)x=0$, então $Q^nx=x$ para todo $n$, e $\|x\|\le\|Q^n\|\,\|x\|\to 0$ força $x=0$;
+logo $I-Q$ é invertível. Por fim, $(I-Q)S_n=I-Q^{n+1}$ (soma telescópica); fazendo $n\to\infty$,
+$(I-Q)S=I$, ou seja, $S=(I-Q)^{-1}$.
+\end{proof}
+
+Seja $T_j=\min\{t\ge 1: X_t=j\}$ o tempo de primeira passagem por $j$ e $m_{ij}=\mathbb{E}[T_j\mid X_0=i]$.
+
+\begin{proposicao}\label{prop:passagem}
+Em uma cadeia irredutível finita, os tempos médios de primeira passagem satisfazem
+\begin{equation}
+  m_{ij} = 1 + \sum_{k\ne j} p_{ik}\, m_{kj}, \qquad m_{jj}=\frac{1}{\pi_j}.
+  \label{eq:passagem}
+\end{equation}
+\end{proposicao}
+\begin{proof}
+Condiciona-se no primeiro passo. Se $X_1=j$, então $T_j=1$. Se $X_1=k\ne j$, pela propriedade de
+Markov e pela homogeneidade o restante da trajetória é uma cadeia que parte de $k$, e
+$\mathbb{E}[T_j\mid X_0=i,X_1=k]=1+m_{kj}$. Pela esperança total,
+$m_{ij}=p_{ij}\cdot 1+\sum_{k\ne j}p_{ik}(1+m_{kj})=1+\sum_{k\ne j}p_{ik}m_{kj}$, usando
+$\sum_k p_{ik}=1$ (os $m_{kj}$ são finitos em cadeias irredutíveis finitas). Para a fórmula de Kac,
+multiplica-se a equação por $\pi_i$ e soma-se em $i$:
+$\sum_i\pi_im_{ij}=1+\sum_{k\ne j}(\sum_i\pi_ip_{ik})m_{kj}=1+\sum_{k\ne j}\pi_km_{kj}$, pois
+$\pi P=\pi$. Os termos com $k\ne j$ se cancelam e resta $\pi_jm_{jj}=1$.
+\end{proof}
+
+\section{Distribuição estacionária, primitividade e memória}
+
+A distribuição estacionária é o vetor $\pi\ge 0$ com $\pi P=\pi$ e $\pi\mathbf{1}=1$, isto é,
+$(P^{\top}-I)\pi^{\top}=0$. Esse sistema homogêneo é singular; quando $P$ é irredutível o posto de
+$P^{\top}-I$ é $n-1$, e substituir uma equação por $\mathbf{1}^{\top}\pi^{\top}=1$ torna o sistema
+determinado. $P$ é primitiva se existe $k$ com $P^k>0$ entrada a entrada; para matrizes primitivas
+$n\times n$ basta $k\le(n-1)^2+1$ (limite de Wielandt, igual a 10 para $n=4$). Pelo teorema de
+Perron--Frobenius, se $P$ é primitiva então $\lambda_1=1$ é simples, os demais autovalores têm
+$|\lambda|<1$, $\pi$ é única e positiva e $\pi^{(0)}P^t\to\pi$ para qualquer $\pi^{(0)}$
+\cite{levin2017markov}. Pela Proposição~\ref{prop:espectral}, o erro cai como $|\lambda_2|^t$, e o
+número de semanas para que ele se reduza à metade é a meia-vida
+\begin{equation}
+  n_{1/2} = \frac{\ln(1/2)}{\ln|\lambda_2|}.
+  \label{eq:meiavida}
+\end{equation}
+Pelo mesmo argumento, o método das potências com critério $\|\pi^{(k+1)}-\pi^{(k)}\|_1<10^{-12}$ deve
+precisar de cerca de $\ln(10^{-12})/\ln|\lambda_2|$ iterações. Na diagonalização $P=V\Lambda V^{-1}$, o número de condição
+$\kappa_1(V)=\|V\|_1\|V^{-1}\|_1$ mede quanto erros de arredondamento podem ser amplificados em
+$V\Lambda^nV^{-1}$; ele cresce perto de autovalores repetidos.
+
+\section{Primeira passagem e cadeias absorventes}
+
+Para cada $j$, a equação~\eqref{eq:passagem} com $i\ne j$ é um sistema $3\times 3$,
+$(I-P_{(j)})\,m_{\cdot j}=\mathbf{1}$, em que $P_{(j)}$ é $P$ sem a linha e a coluna $j$; quatro
+sistemas dão a matriz $M=(m_{ij})$. Um caminho independente usa a matriz fundamental
+$Z=(I-P+\mathbf{1}\pi)^{-1}$, com $m_{ij}=(z_{jj}-z_{ij})/\pi_j$ para $i\ne j$
+\cite{kemeny1960finite}.
+
+Quando alguns estados são tornados absorventes e os transientes são ordenados primeiro, $P$ tem a
+forma canônica com blocos $Q$ (transiente para transiente), $R$ (transiente para absorvente), $0$ e
+$I$. Então
+\begin{equation}
+  N=(I-Q)^{-1}=\sum_{k\ge 0}Q^k,\qquad \mathbf{t}=N\mathbf{1},\qquad
+  \operatorname{Var}=(2N-I)\mathbf{t}-\mathbf{t}\circ\mathbf{t},\qquad B=NR,
+  \label{eq:absorcao}
+\end{equation}
+em que $N_{ij}=\sum_k\Pr(X_k=j\mid X_0=i)$ é o número esperado de visitas a $j$ partindo de $i$,
+$\mathbf{t}$ é o tempo médio até a absorção, $\operatorname{Var}$ sua variância e $B$ as
+probabilidades de absorção \cite{kemeny1960finite,grinstead1997probability}. A inversa existe pela
+Proposição~\ref{prop:neumann}: como todo transiente alcança um absorvente, $\|Q^m\|_\infty<1$ para algum $m$. Condicionando no primeiro passo, $B=R+QB$, isto é,
+$(I-Q)B=R$; como as linhas de $[Q\;R]$ somam 1, $R\mathbf{1}=(I-Q)\mathbf{1}$ e
+$B\mathbf{1}=NR\mathbf{1}=\mathbf{1}$.
+
+\section{Previsão, homogeneidade e ordem}
+\label{sec:testes}
+
+A previsão a $h$ semanas de quem está em $X_t$ é a linha $p_t=e_{X_t}\hat P^{h}$. Ela é avaliada pelas
+pontuações de Brier multicategoria e logarítmica,
+\begin{equation}
+  \mathrm{BS}=\frac{1}{T}\sum_t\bigl\|p_t-e_{X_{t+h}}\bigr\|_2^2,\qquad
+  \mathrm{LS}=-\frac{1}{T}\sum_t\ln\max\bigl(p_t(X_{t+h}),\,10^{-6}\bigr),
+  \label{eq:pontuacoes}
+\end{equation}
+ambas próprias (minimizadas, em média, pela distribuição verdadeira) e menores para previsões melhores
+\cite{brier1950verification}. A persistência ($p=e_{X_t}$) e a climatologia
+($p=\pi$ do treino) servem de referência.
+
+Para testar se duas matrizes $\hat P^A$ e $\hat P^B$ (estações do ano) diferem da matriz agregada
+$\hat P$, usa-se a razão de verossimilhança \cite{anderson1957statistical}
+\begin{equation}
+  G^2 = 2\sum_{s\in\{A,B\}}\sum_{i,j} n^s_{ij}\ln\frac{\hat p^s_{ij}}{\hat p_{ij}},\qquad
+  \mathrm{gl}=\sum_i (c_i-1),\qquad
+  \mathrm{BIC}=-2\ell+k\ln n,
+  \label{eq:g2bic}
+\end{equation}
+aproximadamente qui-quadrado sob homogeneidade. Os graus de liberdade vêm de comparar, linha a linha,
+duas distribuições sobre as $c_i$ categorias positivas da matriz agregada: cada linha é uma tabela
+$2\times c_i$, com $c_i-1$ graus de liberdade, e as linhas são independentes dadas as contagens de origem. A segunda ordem é uma cadeia de primeira ordem nos 16
+estados $(X_{t-1},X_t)$, só com transições $(i,j)\to(j,k)$; as ordens são comparadas pelo critério de
+informação bayesiano (BIC), com $k$ parâmetros livres e $n$ transições.
+
+\section{Métodos numéricos e funções de biblioteca}
+
+Nos resultados centrais, sempre com um segundo caminho \cite{numpy_linalg,scipy_stats,strang2023introduction},
+\cod{numpy.linalg.solve} (rotina
+\texttt{gesv} do LAPACK) faz a fatoração $PA=LU$ (eliminação gaussiana com pivotamento parcial) e
+substituições progressiva e regressiva; resolve os sistemas de $\pi$, $M$, $\mathbf{t}$ e $B$ e dá $Z$,
+$N$ e $V^{-1}$ (lado direito $I$). \cod{numpy.linalg.eig} e
+\texttt{eigvals} (rotina \texttt{geev}) balanceiam a matriz, reduzem-na à forma de Hessenberg por
+reflexões de Householder e aplicam iterações QR com deslocamentos até a forma de Schur; dão $\pi$ como
+autovetor de $\hat P^{\top}$ e o espectro, cujo segundo caminho são as raízes do polinômio
+característico de Faddeev--LeVerrier (\cod{numpy.roots}, via matriz companheira).
+\cod{scipy.stats.chi2} dá quantis e caudas da qui-quadrado;
+\cod{chi2_contingency}, com \texttt{lambda\_="log-likelihood"}, calcula a estatística $G$ de cada
+tabela $2\times c_i$ (segunda implementação de $G^2$); e \cod{binomtest(...).proportion_ci} dá os
+intervalos de Wilson e de Clopper--Pearson. São escritos à mão o método das potências, as somas de
+Neumann e os quadrados sucessivos (7 produtos para $\hat P^{52}$, pois $52=110100_2$).
