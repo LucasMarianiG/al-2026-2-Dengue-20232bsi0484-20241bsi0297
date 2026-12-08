@@ -70,7 +70,10 @@ tests/             test_markov.py, test_dados.py, test_etapa1.py, test_markov_e3
                    test_canal2.py, test_canal3.py, test_etapa2.py, test_markov_e6.py, test_etapa6.py, test_etapa7.py,
                    test_etapa8.py, test_run_all.py
 results/tabelas/   results/figuras/
-relatorio/
+relatorio/         fonte LaTeX do relatório (classe ifes8): main.tex, capitulos/, apendices/, referencias.bib;
+                   tabelas/ gerada por gerar_tabelas.py a partir de results/; conferências com
+                   verificar.py (páginas, pendências, figuras) e conferir_numeros.py (números × results/);
+                   guia em relatorio/LEIA-ME.md
 ```
 
 ## Estado do trabalho
@@ -78,15 +81,16 @@ relatorio/
 | Etapa | Situação |
 |---|---|
 | E1 funções (`src/dados.py`), auditoria, elegibilidade, gráficos e testes | concluída |
-| E1 conferência nos Canais 2 e 3 (10 semanas por município; boletim da Sesa) | código, testes e resultados concluídos (ver abaixo); revisão pendente |
-| E2 (contagens por dois caminhos, P̂, erros-padrão, Laplace, mapas de calor) | código, testes e resultados concluídos (autor B); revisão do autor A feita em 30/11 |
-| E3 (π por três métodos, iterações, primitividade, Wielandt) | código, testes e resultados concluídos; revisão pendente |
-| E4 (espectro, meia-vida, P^52 por duas vias, κ₁, curvas de decaimento) | código, testes e resultados concluídos; revisão pendente |
-| E5 (permanência, histograma × geométrica, matriz M por dois caminhos, Kac, tempos empíricos) | código, testes e resultados concluídos; revisão pendente |
-| E6 (nível 4 absorvente: N, t, desvio-padrão; B com absorventes {1, 4}; episódios com IC binomial; série de Neumann) | código, testes e resultados concluídos (autor B); revisão do autor A feita em 30/11 |
-| E7 (P̂ de 2015–2022 avaliada em 2023–2025; h = 1, 4, 8; Brier e log-score × persistência e climatologia) | código, testes e resultados concluídos (autor A); revisão do autor B pendente |
-| E8 (a) sazonalidade no ES: G² por duas implementações, matriz anual; (b) Serra de 2ª ordem com 16 estados e BIC; (c) 26 municípios elegíveis × população | código, testes e resultados concluídos (autor A); revisão do autor B pendente |
+| E1 conferência nos Canais 2 e 3 (10 semanas por município; boletim da Sesa) | concluída (código, testes e resultados) |
+| E2 (contagens por dois caminhos, P̂, erros-padrão, Laplace, mapas de calor) | concluída (código, testes e resultados) |
+| E3 (π por três métodos, iterações, primitividade, Wielandt) | concluída (código, testes e resultados) |
+| E4 (espectro, meia-vida, P^52 por duas vias, κ₁, curvas de decaimento) | concluída (código, testes e resultados) |
+| E5 (permanência, histograma × geométrica, matriz M por dois caminhos, Kac, tempos empíricos) | concluída (código, testes e resultados) |
+| E6 (nível 4 absorvente: N, t, desvio-padrão; B com absorventes {1, 4}; episódios com IC binomial; série de Neumann) | concluída (código, testes e resultados) |
+| E7 (P̂ de 2015–2022 avaliada em 2023–2025; h = 1, 4, 8; Brier e log-score × persistência e climatologia) | concluída (código, testes e resultados) |
+| E8 (a) sazonalidade no ES: G² por duas implementações, matriz anual; (b) Serra de 2ª ordem com 16 estados e BIC; (c) 26 municípios elegíveis × população | concluída (código, testes e resultados) |
 | `run_all.py` (reprodução offline de todas as saídas) | concluído, com teste |
+| Relatório (`relatorio/`, 20 páginas textuais) | concluído: 20 páginas textuais (da Introdução à Conclusão); uso de IA na redação declarado no Apêndice A |
 
 ## Conferências externas (Canais 2 e 3)
 
@@ -108,48 +112,49 @@ Esta é a parte do trabalho que depende de leitura manual, e por isso as leitura
 
 ## Figuras e tabelas do relatório → arquivo que as gera
 
-Numeração no relatório a definir. `python run_all.py` gera todos os arquivos abaixo.
+Numeração conforme o PDF da entrega (a mesma do Apêndice B do relatório). `python run_all.py` gera todos os arquivos abaixo.
 
-| Item | Arquivo | Gerado por |
-|---|---|---|
-| Auditoria dos 78 municípios (E1) | `results/e1_auditoria.csv` | `src/etapa1.py` |
-| Escolha e elegibilidade do 2º município (E1) | `results/tabelas/e1_segundo_municipio.csv` | `src/etapa1.py` |
-| Sequência de níveis de Serra (E1) | `results/figuras/e1_serie_serra.png` | `src/etapa1.py` |
-| Mapa de calor município × ano (E1) | `results/figuras/e1_mapa_calor.png` | `src/etapa1.py` |
-| Conferência do Canal 2: 20 semanas sorteadas e nível no site (E1) | `results/tabelas/e1_canal2_semanas.csv`, `results/tabelas/e1_canal2_conferencia.csv` | `src/canal2.py` (leitura manual em `data/canal2_niveis_site.csv`) |
-| Canal 3: API × boletim da Sesa 2024 (E1) | `results/tabelas/e1_canal3_comparacao.csv` | `src/canal3.py` (valores do boletim em `data/canal3_boletim_sesa_2024.csv`) |
-| Matrizes C, P̂, erros-padrão e P̂ suavizada (E2) | `results/tabelas/e2_matrizes.csv` | `src/etapa2.py` |
-| π com e sem Laplace e ‖π − π^(α)‖₁ (E2) | `results/tabelas/e2_pi_laplace.csv`, `results/tabelas/e2_resumo.csv` | `src/etapa2.py` |
-| Mapas de calor de P̂ e da P̂ suavizada (E2) | `results/figuras/e2_mapas_calor.png` | `src/etapa2.py` |
-| π por método, iterações e resíduos (E3) | `results/tabelas/e3_pi_metodos.csv` | `src/etapa3.py` |
-| Resumo da E3: menor k, Wielandt, \|λ₂\|, discordância (E3) | `results/tabelas/e3_resumo.csv` | `src/etapa3.py` |
-| Convergência do método das potências em Serra (E3) | `results/figuras/e3_convergencia_serra.png` | `src/etapa3.py` |
-| Autovalores (parte real, imaginária, módulo) por território (E4) | `results/tabelas/e4_espectro.csv` | `src/etapa4.py` |
-| Resumo da E4: \|λ₂\|, meia-vida, κ₁(V), diferença de P^52, traço e determinante (E4) | `results/tabelas/e4_resumo.csv` | `src/etapa4.py` |
-| Decaimento de \|\|e_i P^n − π\|\|₁ com a reta C\|λ₂\|^n, Serra, Vitória e ES (E4) | `results/figuras/e4_decaimento_serra.png`, `e4_decaimento_vitoria.png`, `e4_decaimento_es.png` | `src/etapa4.py` |
-| Permanência do modelo × durações observadas sem censura (E5) | `results/tabelas/e5_permanencia.csv` | `src/etapa5.py` |
-| Histograma do nível 4 × geométrica do modelo (E5) | `results/tabelas/e5_histograma_nivel4.csv`, `results/figuras/e5_hist_nivel4_serra.png`, `e5_hist_nivel4_vitoria.png`, `e5_hist_nivel4_es.png` | `src/etapa5.py` |
-| Matriz M de primeira passagem por sistemas 3×3 e por Z (E5) | `results/tabelas/e5_M.csv` | `src/etapa5.py` |
-| Resumo da E5: Kac, m14 e m41 do modelo × empíricos (E5) | `results/tabelas/e5_resumo.csv` | `src/etapa5.py` |
-| Tempo até o primeiro vermelho: t, variância e desvio-padrão por três caminhos (E6) | `results/tabelas/e6_vermelho.csv` | `src/etapa6.py` |
-| Matriz fundamental N pela inversa e pela série de Neumann (E6) | `results/tabelas/e6_N.csv`, `results/tabelas/e6_neumann.csv`, `results/figuras/e6_neumann.png` | `src/etapa6.py` |
-| Probabilidades de absorção B (E6) | `results/tabelas/e6_B.csv` | `src/etapa6.py` |
-| Episódios 1→2 nos dados × B[2→4], com IC binomial de 95% (E6) | `results/tabelas/e6_episodios.csv`, `results/figuras/e6_B_empirico.png` | `src/etapa6.py` |
-| Resumo das verificações da E6 | `results/tabelas/e6_resumo.csv` | `src/etapa6.py` |
-| Pontuações de Brier e logarítmica, horizonte × método (E7) | `results/tabelas/e7_pontuacoes.csv` | `src/etapa7.py` |
-| P̂ e π do treino 2015–2022 (E7) | `results/tabelas/e7_P_treino.csv` | `src/etapa7.py` |
-| Previsão do nível 4 em 2024 com h = 4 × nível observado (E7) | `results/tabelas/e7_previsao_2024.csv`, `results/figuras/e7_previsao_2024.png` | `src/etapa7.py` |
-| Verificações da E7 (T por horizonte, soma das previsões, duas potências, última SE do treino) | `results/tabelas/e7_resumo.csv` | `src/etapa7.py` |
-| Contagens e P̂ das estações A (SE 1–26) e B (SE 27–53) e agregada, ES (E8a) | `results/tabelas/e8a_matrizes.csv` | `src/etapa8.py` |
-| Teste de homogeneidade: G² pela fórmula e por tabela de contingência, gl, quantil e p (E8a) | `results/tabelas/e8a_teste_G2.csv` | `src/etapa8.py` |
-| Matriz anual A = P̂_A²⁶ P̂_B²⁶ e estacionárias × π (E8a) | `results/tabelas/e8a_matriz_anual.csv` | `src/etapa8.py` |
-| Log-verossimilhanças, k, BIC e razão de verossimilhança, ordens 1 e 2, Serra (E8b) | `results/tabelas/e8b_bic.csv` | `src/etapa8.py` |
-| Matriz de 16 estados (X_{t−1}, X_t) de Serra (E8b) | `results/tabelas/e8b_matriz16.csv` | `src/etapa8.py` |
-| Estacionária dos 16 estados e marginais em X_t (E8b) | `results/tabelas/e8b_estacionaria.csv`, `results/tabelas/e8b_marginal.csv` | `src/etapa8.py` |
-| π₄, \|λ₂\| e m₁₄ dos municípios elegíveis, com população (E8c) | `results/tabelas/e8c_municipios.csv` | `src/etapa8.py` |
-| Dez maiores π₄ e seus números de transições (E8c) | `results/tabelas/e8c_top10.csv` | `src/etapa8.py` |
-| π₄ × população do Censo 2022, Serra e Vitória destacados (E8c) | `results/figuras/e8c_pi4_populacao.png` | `src/etapa8.py` |
-| Resumo das verificações da E8 | `results/tabelas/e8_resumo.csv` | `src/etapa8.py` |
+| Item | Arquivo | Gerado por | No relatório |
+|---|---|---|---|
+| Auditoria dos 78 municípios (E1) | `results/e1_auditoria.csv` | `src/etapa1.py` | Seção 3.2 |
+| Escolha e elegibilidade do 2º município (E1) | `results/tabelas/e1_segundo_municipio.csv` | `src/etapa1.py` | Capítulo 3 |
+| Sequência de níveis de Serra (E1) | `results/figuras/e1_serie_serra.png` | `src/etapa1.py` | Figura 1 |
+| Mapa de calor município × ano (E1) | `results/figuras/e1_mapa_calor.png` | `src/etapa1.py` | Figura 2 |
+| Semanas por nível no ES e casos da API por ano (E1; mostra a anomalia de 2021) | `results/tabelas/e1_resumo_anual.csv` | `src/etapa1.py` | Seção 4.1 |
+| Conferência do Canal 2: 20 semanas sorteadas e nível no site (E1) | `results/tabelas/e1_canal2_semanas.csv`, `results/tabelas/e1_canal2_conferencia.csv` | `src/canal2.py` (leitura manual em `data/canal2_niveis_site.csv`) | Tabela 10 (Apêndice D) |
+| Canal 3: API × boletim da Sesa 2024 (E1) | `results/tabelas/e1_canal3_comparacao.csv` | `src/canal3.py` (valores do boletim em `data/canal3_boletim_sesa_2024.csv`) | Tabela 1 |
+| Matrizes C, P̂, erros-padrão e P̂ suavizada (E2) | `results/tabelas/e2_matrizes.csv` | `src/etapa2.py` | Figura 3 |
+| π com e sem Laplace e ‖π − π^(α)‖₁ (E2) | `results/tabelas/e2_pi_laplace.csv`, `results/tabelas/e2_resumo.csv` | `src/etapa2.py` | Seção 4.2 |
+| Mapas de calor de P̂ e da P̂ suavizada (E2) | `results/figuras/e2_mapas_calor.png` | `src/etapa2.py` | Figura 3 |
+| π por método, iterações e resíduos (E3) | `results/tabelas/e3_pi_metodos.csv` | `src/etapa3.py` | Tabela 2 |
+| Resumo da E3: menor k, Wielandt, \|λ₂\|, discordância (E3) | `results/tabelas/e3_resumo.csv` | `src/etapa3.py` | Seção 4.3 |
+| Convergência do método das potências em Serra (E3) | `results/figuras/e3_convergencia_serra.png` | `src/etapa3.py` | não incluída no relatório |
+| Autovalores (parte real, imaginária, módulo) por território (E4) | `results/tabelas/e4_espectro.csv` | `src/etapa4.py` | Tabela 3 |
+| Resumo da E4: \|λ₂\|, meia-vida, κ₁(V), diferença de P^52, traço e determinante (E4) | `results/tabelas/e4_resumo.csv` | `src/etapa4.py` | Tabela 3 |
+| Decaimento de \|\|e_i P^n − π\|\|₁ com a reta C\|λ₂\|^n, Serra, Vitória e ES (E4) | `results/figuras/e4_decaimento_serra.png`, `e4_decaimento_vitoria.png`, `e4_decaimento_es.png` | `src/etapa4.py` | Figura 4 |
+| Permanência do modelo × durações observadas sem censura (E5) | `results/tabelas/e5_permanencia.csv` | `src/etapa5.py` | Tabela 4 |
+| Histograma do nível 4 × geométrica do modelo (E5) | `results/tabelas/e5_histograma_nivel4.csv`, `results/figuras/e5_hist_nivel4_serra.png`, `e5_hist_nivel4_vitoria.png`, `e5_hist_nivel4_es.png` | `src/etapa5.py` | Figura 5 |
+| Matriz M de primeira passagem por sistemas 3×3 e por Z (E5) | `results/tabelas/e5_M.csv` | `src/etapa5.py` | Seção 4.5 |
+| Resumo da E5: Kac, m14 e m41 do modelo × empíricos (E5) | `results/tabelas/e5_resumo.csv` | `src/etapa5.py` | Tabela 4 |
+| Tempo até o primeiro vermelho: t, variância e desvio-padrão por três caminhos (E6) | `results/tabelas/e6_vermelho.csv` | `src/etapa6.py` | Tabela 5 |
+| Matriz fundamental N pela inversa e pela série de Neumann (E6) | `results/tabelas/e6_N.csv`, `results/tabelas/e6_neumann.csv`, `results/figuras/e6_neumann.png` | `src/etapa6.py` | Seção 4.6 |
+| Probabilidades de absorção B (E6) | `results/tabelas/e6_B.csv` | `src/etapa6.py` | Tabela 5 |
+| Episódios 1→2 nos dados × B[2→4], com IC binomial de 95% (E6) | `results/tabelas/e6_episodios.csv`, `results/figuras/e6_B_empirico.png` | `src/etapa6.py` | Tabela 5 |
+| Resumo das verificações da E6 | `results/tabelas/e6_resumo.csv` | `src/etapa6.py` | Seção 4.6 |
+| Pontuações de Brier e logarítmica, horizonte × método (E7) | `results/tabelas/e7_pontuacoes.csv` | `src/etapa7.py` | Tabela 6 |
+| P̂ e π do treino 2015–2022 (E7) | `results/tabelas/e7_P_treino.csv` | `src/etapa7.py` | Seção 4.7 |
+| Previsão do nível 4 em 2024 com h = 4 × nível observado (E7) | `results/tabelas/e7_previsao_2024.csv`, `results/figuras/e7_previsao_2024.png` | `src/etapa7.py` | Figura 6 |
+| Verificações da E7 (T por horizonte, soma das previsões, duas potências, última SE do treino) | `results/tabelas/e7_resumo.csv` | `src/etapa7.py` | Seção 4.7 |
+| Contagens e P̂ das estações A (SE 1–26) e B (SE 27–53) e agregada, ES (E8a) | `results/tabelas/e8a_matrizes.csv` | `src/etapa8.py` | Seção 4.8 |
+| Teste de homogeneidade: G² pela fórmula e por tabela de contingência, gl, quantil e p (E8a) | `results/tabelas/e8a_teste_G2.csv` | `src/etapa8.py` | Seção 4.8 |
+| Matriz anual A = P̂_A²⁶ P̂_B²⁶ e estacionárias × π (E8a) | `results/tabelas/e8a_matriz_anual.csv` | `src/etapa8.py` | Seção 4.8 |
+| Log-verossimilhanças, k, BIC e razão de verossimilhança, ordens 1 e 2, Serra (E8b) | `results/tabelas/e8b_bic.csv` | `src/etapa8.py` | Seção 4.8 |
+| Matriz de 16 estados (X_{t−1}, X_t) de Serra (E8b) | `results/tabelas/e8b_matriz16.csv` | `src/etapa8.py` | Seção 4.8 |
+| Estacionária dos 16 estados e marginais em X_t (E8b) | `results/tabelas/e8b_estacionaria.csv`, `results/tabelas/e8b_marginal.csv` | `src/etapa8.py` | Seção 4.8 |
+| π₄, \|λ₂\| e m₁₄ dos municípios elegíveis, com população (E8c) | `results/tabelas/e8c_municipios.csv` | `src/etapa8.py` | Figura 7 |
+| Dez maiores π₄ e seus números de transições (E8c) | `results/tabelas/e8c_top10.csv` | `src/etapa8.py` | Tabela 7 |
+| π₄ × população do Censo 2022, Serra e Vitória destacados (E8c) | `results/figuras/e8c_pi4_populacao.png` | `src/etapa8.py` | Figura 7 |
+| Resumo das verificações da E8 | `results/tabelas/e8_resumo.csv` | `src/etapa8.py` | Seção 4.8 |
 
 ## Uso de IA
 
