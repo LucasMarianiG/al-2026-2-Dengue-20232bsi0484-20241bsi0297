@@ -259,3 +259,54 @@ def test_main_grava_arquivos(tmp_path):
     assert (tmp_path / "figuras" / "e1_serie_serra.png").stat().st_size > 1000
     assert (tmp_path / "figuras" / "e1_mapa_calor.png").stat().st_size > 1000
 # [/IA]
+
+
+# [IA] Claude Opus 5.5 - 2026-12-04 - testes do resumo anual e do mapa de calor em paisagem
+def _escreve_com_casos(pasta, geocode, linhas):
+    with open(Path(pasta) / f"{geocode}.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["data_iniSE", "SE", "nivel", "versao_modelo", "casos"])
+        w.writerows(linhas)
+
+
+def test_resumo_anual_soma_niveis_e_casos(tmp_path):
+    _escreve_com_casos(tmp_path, 1, [
+        ("2020-12-20", 202052, 1, "2026-01-01", 5),
+        ("2020-12-27", 202053, 4, "2026-01-01", 7),
+        ("2021-01-03", 202101, 2, "2025-01-01", 99),   # duplicata antiga: descartada
+        ("2021-01-03", 202101, 3, "2026-01-01", 11),
+    ])
+    _escreve_com_casos(tmp_path, 2, [
+        ("2020-12-20", 202052, 1, "2026-01-01", 1),
+        ("2020-12-27", 202053, "", "2026-01-01", 2),  # sem nível: conta casos, não conta semana de nível
+        ("2021-01-03", 202101, 4, "2026-01-01", 3),
+    ])
+    r = etapa1.resumo_anual([1, 2], pasta=tmp_path, destaques={"um": 1}).set_index("ano")
+    assert r.loc[2020, ["semanas_nivel_1", "semanas_nivel_2", "semanas_nivel_3", "semanas_nivel_4"]].tolist() == [2, 0, 0, 1]
+    assert r.loc[2021, ["semanas_nivel_1", "semanas_nivel_2", "semanas_nivel_3", "semanas_nivel_4"]].tolist() == [0, 0, 1, 1]
+    assert r.loc[2020, "casos_total"] == 15 and r.loc[2021, "casos_total"] == 14
+    assert r.loc[2020, "casos_um"] == 12 and r.loc[2021, "casos_um"] == 11
+
+
+def test_mapa_calor_em_paisagem(tmp_path):
+    from PIL import Image
+    mat = pd.DataFrame({a: np.linspace(0, 1, 78) for a in range(2015, 2026)}, index=range(78))
+    f = tmp_path / "calor.png"
+    etapa1.figura_mapa_calor(mat, {}, f)
+    larg, alt = Image.open(f).size
+    assert larg > alt  # municípios no eixo x
+
+
+@precisa_dados
+def test_resumo_anual_dados_reais():
+    aud = pd.read_csv("results/e1_auditoria.csv")
+    r = etapa1.resumo_anual(aud["geocode"]).set_index("ano")
+    semanas = r[[f"semanas_nivel_{k}" for k in range(1, 5)]].sum(axis=1)
+    assert semanas.loc[2020] == 78 * 53 and semanas.loc[2025] == 78 * 53
+    assert semanas.drop([2020, 2025]).eq(78 * 52).all()
+    assert int(semanas.sum()) == int(aud[[f"semanas_nivel_{k}" for k in range(1, 5)]].to_numpy().sum())
+    # 2021: nenhuma semana em nível 3 ou 4 em todo o ES (achado mantido e discutido no relatório)
+    assert r.loc[2021, "semanas_nivel_3"] == 0 and r.loc[2021, "semanas_nivel_4"] == 0
+    # coerência com o Canal 3: casos de Serra em 2024 na API
+    assert r.loc[2024, "casos_serra"] == 21345
+# [/IA]

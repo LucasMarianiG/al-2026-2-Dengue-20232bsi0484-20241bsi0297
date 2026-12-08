@@ -196,6 +196,34 @@ def fracao_nivel_alto_por_ano(geocodes, pasta=PASTA_RAW, nivel_min=3) -> pd.Data
     return pd.DataFrame(linhas).T.sort_index(axis=1)
 
 
+# [IA] Claude Opus 5.5 - 2026-12-04 - resumo anual (semanas por nível no ES e casos da API) para investigar o ano de 2021
+def resumo_anual(geocodes, pasta=PASTA_RAW, destaques=None) -> pd.DataFrame:
+    """Por ano epidemiológico (ano do código SE): semanas em cada nível somadas nos municípios e
+    casos notificados (coluna `casos` da API) no total e nos municípios em `destaques`
+    ({nome: geocode}). Duplicatas de semana: mesmo critério de carregar_serie (fica a versão mais recente).
+    """
+    destaques = {"serra": SERRA, "vitoria": ESCOLHIDO} if destaques is None else destaques
+    partes = []
+    for g in geocodes:
+        df = pd.read_csv(Path(pasta) / f"{g}.csv", usecols=["data_iniSE", "SE", "nivel", "versao_modelo", "casos"])
+        df["data_iniSE"] = pd.to_datetime(df["data_iniSE"])
+        df = df.sort_values(["data_iniSE", "versao_modelo"]).drop_duplicates(subset="data_iniSE", keep="last")
+        df["geocode"] = g
+        partes.append(df)
+    t = pd.concat(partes, ignore_index=True)
+    t["ano"] = t["SE"] // 100
+    t["nivel"] = pd.to_numeric(t["nivel"], errors="coerce")
+    out = pd.DataFrame(index=sorted(t["ano"].unique()))
+    out.index.name = "ano"
+    for k in NIVEIS:
+        out[f"semanas_nivel_{k}"] = t[t["nivel"] == k].groupby("ano").size().reindex(out.index, fill_value=0)
+    out["casos_total"] = t.groupby("ano")["casos"].sum().reindex(out.index, fill_value=0)
+    for nome, g in destaques.items():
+        out[f"casos_{nome}"] = t[t["geocode"] == g].groupby("ano")["casos"].sum().reindex(out.index, fill_value=0)
+    return out.reset_index()
+# [/IA]
+
+
 def figura_serie(serie: pd.DataFrame, titulo: str, caminho) -> None:
     """Sequência semanal dos níveis de alerta de um município."""
     fig, ax = plt.subplots(figsize=(11, 3.2))
@@ -215,21 +243,27 @@ def figura_serie(serie: pd.DataFrame, titulo: str, caminho) -> None:
 
 def figura_mapa_calor(matriz: pd.DataFrame, nomes: dict, caminho) -> None:
     """Mapa de calor município x ano, em escala de cinza (mais escuro = mais semanas em nível >= 3)."""
+    # [IA] Claude Opus 5.5 - 2026-12-04 - mapa de calor redesenhado em paisagem (municípios no eixo x),
+    # no tamanho final da página do relatório, para os 78 nomes ficarem legíveis na impressão
     matriz = matriz.loc[matriz.mean(axis=1).sort_values(ascending=False).index]
     cmap = plt.get_cmap("Greys").with_extremes(bad="white")  # células sem dado ficam brancas
-    fig, ax = plt.subplots(figsize=(8.5, max(3.0, 0.13 * len(matriz) + 1.5)))
-    im = ax.imshow(np.ma.masked_invalid(matriz.to_numpy(dtype=float)),
+    fig, ax = plt.subplots(figsize=(max(4.0, 0.08 * len(matriz) + 0.8), 3.9))
+    im = ax.imshow(np.ma.masked_invalid(matriz.to_numpy(dtype=float).T),
                    cmap=cmap, vmin=0, vmax=1, aspect="auto")
-    ax.set_xticks(range(matriz.shape[1]))
-    ax.set_xticklabels(matriz.columns, fontsize=7)
-    ax.set_yticks(range(matriz.shape[0]))
-    ax.set_yticklabels([nomes.get(g, str(g)) for g in matriz.index], fontsize=5.5)
-    ax.set_xlabel("ano epidemiológico")
-    ax.set_title("Fração de semanas em nível 3 ou 4, por município e ano")
-    fig.colorbar(im, ax=ax, label="fração de semanas", shrink=0.6)
-    fig.tight_layout()
-    fig.savefig(caminho, dpi=200)
+    ax.set_yticks(range(matriz.shape[1]))
+    ax.set_yticklabels(matriz.columns, fontsize=6.5)
+    ax.set_xticks(range(matriz.shape[0]))
+    ax.set_xticklabels([nomes.get(g, str(g)) for g in matriz.index], fontsize=5.5, rotation=90)
+    ax.tick_params(axis="x", length=1.5, pad=1)
+    ax.set_ylabel("ano epidemiológico", fontsize=7)
+    ax.set_title("Fração de semanas em nível 3 ou 4, por município e ano", fontsize=8)
+    cb = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.01)
+    cb.set_label("fração de semanas", fontsize=6.5)
+    cb.ax.tick_params(labelsize=6)
+    fig.tight_layout(pad=0.3)
+    fig.savefig(caminho, dpi=300)
     plt.close(fig)
+    # [/IA]
 
 
 # ------------------------------------------------------------------------ main
@@ -261,6 +295,11 @@ def main(pasta_raw=PASTA_RAW, manifesto=MANIFESTO, saida=Path("results")) -> pd.
         "criterio_400_transicoes": bool(esc["transicoes_validas"] >= MIN_TRANSICOES),
         "elegivel": bool(esc["elegivel"]),
     }]).to_csv(saida / "tabelas" / "e1_segundo_municipio.csv", index=False, encoding="utf-8")
+
+    # [IA] Claude Opus 5.5 - 2026-12-04 - resumo anual do ES (níveis e casos), usado no relatório
+    resumo_anual(df["geocode"], pasta_raw).to_csv(saida / "tabelas" / "e1_resumo_anual.csv",
+                                                  index=False, encoding="utf-8")
+    # [/IA]
 
     # 4) gráficos
     figura_serie(carregar_serie(SERRA, pasta_raw), "Serra (3205002): nível de alerta por semana, 2015-2025",
